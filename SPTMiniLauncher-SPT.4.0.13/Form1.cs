@@ -1,4 +1,4 @@
-﻿using Microsoft.WindowsAPICodePack.Dialogs;
+using Microsoft.WindowsAPICodePack.Dialogs;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
@@ -7,25 +7,16 @@ using System.ComponentModel;
 using System.Data;
 using System.Diagnostics;
 using System.Drawing;
-using System.Drawing.Text;
 using System.IO;
 using System.Linq;
+using System.Net.NetworkInformation;
 using System.Net.Sockets;
-using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Windows.Media.Animation;
-using System.Xml.Linq;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
-using System.Net.NetworkInformation;
-using System.Security.Policy;
-using System.Security.Permissions;
-using System.Runtime.InteropServices.ComTypes;
-using System.Configuration;
-using System.Windows.Media.Imaging;
 
 namespace SPTMiniLauncher
 {
@@ -65,7 +56,6 @@ namespace SPTMiniLauncher
 
         public outputWindow outputwindow;
         private List<string> globalProcesses;
-        private bool launcherAutoStarted = false;
         public Dictionary<string, ThirdPartyInfo> appDict { get; set; }
         public Dictionary<string, Gallery> galleryDictionary { get; set; }
         public static Form1 Instance { get; private set; }
@@ -90,7 +80,6 @@ namespace SPTMiniLauncher
             "Open server mods",
             "Open client mods",
             "Open profiles folder",
-            "Open Root",
             "Miscellaneous",
             "Open profile -",
             "Open control panel",
@@ -179,26 +168,8 @@ namespace SPTMiniLauncher
                         {
                             new JObject
                             {
-                                ["Name"] = "Load Order Editor",
-                                ["Path"] = "mods\\Load Order Editor.exe",
-                                ["Type"] = "App"
-                            },
-                            new JObject
-                            {
-                                ["Name"] = "SPT-AKI Profile Editor",
-                                ["Path"] = "C:\\Program Files\\SPT-AKI Profile Editor\\SPT-AKI Profile Editor.exe",
-                                ["Type"] = "App"
-                            },
-                            new JObject
-                            {
                                 ["Name"] = "Server Value Modifier",
-                                ["Path"] = "mods\\ServerValueModifier\\GFVE.exe",
-                                ["Type"] = "App"
-                            },
-                            new JObject
-                            {
-                                ["Name"] = "SPT Realism",
-                                ["Path"] = "mods\\SPT-Realism-Mod\\RealismModConfig.exe",
+                                ["Path"] = "root\\Greed.exe",
                                 ["Type"] = "App"
                             }
                         }
@@ -363,8 +334,7 @@ namespace SPTMiniLauncher
                         new JObject(new JProperty("View installed mods", true)),
                         new JObject(new JProperty("Open server mods", true)),
                         new JObject(new JProperty("Open client mods", true)),
-                        new JObject(new JProperty("Open profiles folder", true)),
-                        new JObject(new JProperty("Open modloader", true))
+                        new JObject(new JProperty("Open profiles folder", true))
                     )
                 ),
                 new JProperty("Miscellaneous",
@@ -687,8 +657,11 @@ namespace SPTMiniLauncher
             return false;
         }
 
+        /*
         public void updateOrderJSON(string path)
         {
+            // For SPT 4.0 and up, `order.json` no longer exists; this code is here for legacy support
+            //
 
             // Personal reference: path means user/mods
             //
@@ -757,6 +730,7 @@ namespace SPTMiniLauncher
                 MessageBox.Show($"Oops! It seems like we received an error. If you're uncertain what it\'s about, please message the developer with a screenshot:\n\n{err.ToString()}", this.Text, MessageBoxButtons.OK);
             }
         }
+        */
 
         public void showError(string content)
         {
@@ -1091,8 +1065,8 @@ namespace SPTMiniLauncher
         {
             if (appDict.Count > 0)
             {
-                string userFolder = Path.Combine(Properties.Settings.Default.server_path, "user");
-                string modsFolder = Path.Combine(userFolder, "mods");
+                string userFolder = Path.Combine(Properties.Settings.Default.server_path);
+                string modsFolder = Path.Combine(userFolder, "user", "mods");
 
                 foreach (var app in appDict)
                 {
@@ -1107,6 +1081,45 @@ namespace SPTMiniLauncher
                         if (_path.ToLower().StartsWith("mods"))
                         {
                             string newPath = _path.Replace("mods", modsFolder);
+                            bool newPathExists;
+
+                            if (_type.ToLower() == "folder")
+                            {
+                                newPathExists = Directory.Exists(newPath);
+                            }
+                            else
+                            {
+                                newPathExists = File.Exists(newPath);
+                            }
+
+                            try
+                            {
+                                if (newPathExists)
+                                {
+                                    ProcessStartInfo newApp = new ProcessStartInfo();
+                                    newApp.WorkingDirectory = Path.GetDirectoryName(newPath);
+                                    newApp.FileName = Path.GetFileName(newPath);
+                                    newApp.UseShellExecute = true;
+                                    newApp.Verb = "open";
+
+                                    Process.Start(newApp);
+                                }
+                                else
+                                {
+                                    showError($"It appears that third party tool {_name} doesn't exist in path{Environment.NewLine}{Environment.NewLine}{newPath}" +
+                                        $"{Environment.NewLine}{Environment.NewLine}" +
+                                        $"Please download and install the tool to use it. Alternatively, remove it from Third Party Apps (right-click until you see Remove).");
+                                }
+                            }
+                            catch (Exception err)
+                            {
+                                Debug.WriteLine($"ERROR: {err.ToString()}");
+                                MessageBox.Show($"Oops! It seems like we received an error. If you're uncertain what it\'s about, please message the developer with a screenshot:\n\n{err.ToString()}", this.Text, MessageBoxButtons.OK);
+                            }
+                        }
+                        else if (_path.ToLower().StartsWith("root\\"))
+                        {
+                            string newPath = _path.Replace("root", userFolder);
                             bool newPathExists;
 
                             if (_type.ToLower() == "folder")
@@ -1308,24 +1321,27 @@ namespace SPTMiniLauncher
 
         public void browseInstallation()
         {
-            CommonOpenFileDialog dialog = new CommonOpenFileDialog();
-            dialog.InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-            dialog.IsFolderPicker = true;
-
-            if (dialog.ShowDialog() == CommonFileDialogResult.Ok)
+            using (var dialog = new CommonOpenFileDialog())
             {
-                string fullPath = Path.GetFullPath(dialog.FileName);
+                dialog.IsFolderPicker = true;
+                dialog.Title = "Browse for any SPT installation (with EscapeFromTarkov.exe in it)";
 
-                if (Directory.Exists(fullPath))
+                if (dialog.ShowDialog() == CommonFileDialogResult.Ok)
                 {
-                    if (File.Exists(Path.Combine(fullPath, "SPT.Server.exe")) &&
-                        File.Exists(Path.Combine(fullPath, "SPT.Launcher.exe")) &&
-                        Directory.Exists(Path.Combine(fullPath, "SPT_Data")))
+                    string resultFolder = dialog.FileName;
+                    string fullPath = Path.GetFullPath(resultFolder);
+
+                    if (Directory.Exists(fullPath))
                     {
-                        boxPath.Text = fullPath;
-                        Properties.Settings.Default.server_path = boxPath.Text;
-                        Properties.Settings.Default.Save();
-                        addGalleryInstall(Properties.Settings.Default.server_path);
+                        if (File.Exists(Path.Combine(fullPath, "SPT.Server.exe")) &&
+                            File.Exists(Path.Combine(fullPath, "SPT.Launcher.exe")) &&
+                            Directory.Exists(Path.Combine(fullPath, "SPT_Data")))
+                        {
+                            boxPath.Text = fullPath;
+                            Properties.Settings.Default.server_path = boxPath.Text;
+                            Properties.Settings.Default.Save();
+                            addGalleryInstall(Properties.Settings.Default.server_path);
+                        }
                     }
                 }
             }
@@ -1634,51 +1650,48 @@ namespace SPTMiniLauncher
                     bool akiDataExists = Directory.Exists(akiData);
                     if (akiDataExists)
                     {
-                        string akiServer = akiData;
-                        bool akiServerExists = Directory.Exists(akiServer);
-                        if (akiDataExists)
+                        string akiConfigs = Path.Combine(akiData, "configs");
+                        bool akiConfigsExists = Directory.Exists(akiConfigs);
+                        if (akiConfigsExists)
                         {
-                            string akiConfigs = Path.Combine(akiServer, "configs");
-                            bool akiConfigsExists = Directory.Exists(akiConfigs);
-                            if (akiConfigsExists)
+                            core = Path.Combine(akiConfigs, "core.json");
+                            if (File.Exists(core))
                             {
-                                core = Path.Combine(akiConfigs, "core.json");
-                                if (File.Exists(core))
-                                {
-                                    string lastUsedName = Path.GetFileName(installPath);
-                                    Properties.Settings.Default.server_path = installPath;
-                                    Properties.Settings.Default.lastUsedInstall = lastUsedName;
-                                    boxPath.Text = Properties.Settings.Default.server_path;
-                                    Properties.Settings.Default.Save();
+                                string lastUsedName = Path.GetFileName(installPath);
+                                Properties.Settings.Default.server_path = installPath;
+                                Properties.Settings.Default.lastUsedInstall = lastUsedName;
+                                boxPath.Text = Properties.Settings.Default.server_path;
+                                Properties.Settings.Default.Save();
 
-                                    string userFolder = Path.Combine(installPath, "user");
-                                    bool userFolderExists = Directory.Exists(userFolder);
-                                    if (userFolderExists)
+                                listServerOptions(true);
+                                checkForSingularProfile(installPath);
+
+                                /*
+                                string userFolder = Path.Combine(installPath, "user");
+                                bool userFolderExists = Directory.Exists(userFolder);
+                                if (userFolderExists)
+                                {
+                                    string modsFolder = Path.Combine(userFolder, "mods");
+                                    bool modsFolderExists = Directory.Exists(modsFolder);
+                                    if (modsFolderExists)
                                     {
-                                        string modsFolder = Path.Combine(userFolder, "mods");
-                                        bool modsFolderExists = Directory.Exists(modsFolder);
-                                        if (modsFolderExists)
+                                        string orderJSON = Path.Combine(modsFolder, "order.json");
+                                        bool orderJSONExists = File.Exists(orderJSON);
+                                        if (orderJSONExists)
                                         {
-                                            string orderJSON = Path.Combine(modsFolder, "order.json");
-                                            bool orderJSONExists = File.Exists(orderJSON);
-                                            if (orderJSONExists)
+                                            try
                                             {
-                                                try
-                                                {
-                                                    updateOrderJSON(modsFolder);
-                                                }
-                                                catch (Exception err)
-                                                {
-                                                    Debug.WriteLine($"ERROR: {err.ToString()}");
-                                                    // MessageBox.Show($"Oops! It seems like we received an error. If you're uncertain what it\'s about, please message the developer with a screenshot:\n\n{err.ToString()}", this.Text, MessageBoxButtons.OK);
-                                                }
+                                                // updateOrderJSON(modsFolder);
+                                            }
+                                            catch (Exception err)
+                                            {
+                                                Debug.WriteLine($"ERROR: {err.ToString()}");
+                                                // MessageBox.Show($"Oops! It seems like we received an error. If you're uncertain what it\'s about, please message the developer with a screenshot:\n\n{err.ToString()}", this.Text, MessageBoxButtons.OK);
                                             }
                                         }
                                     }
-
-                                    listServerOptions(true);
-                                    checkForSingularProfile(installPath);
                                 }
+                                */
                             }
                         }
                     }
@@ -1866,19 +1879,6 @@ namespace SPTMiniLauncher
                 bool isServerRunning = Process.GetProcesses().Any(p => p.ProcessName.Equals(aki_server, StringComparison.OrdinalIgnoreCase));
                 // bool isLauncherRunning = Process.GetProcesses().Any(p => p.ProcessName.Equals(aki_launcher, StringComparison.OrdinalIgnoreCase));
                 bool isEFTRunning = Process.GetProcesses().Any(p => p.ProcessName.Equals(eft, StringComparison.OrdinalIgnoreCase));
-                // SPT 4.0+: auto-launch SPT.Launcher when server is up and launcher not running
-                bool isLauncherRunning = Process.GetProcesses().Any(p => p.ProcessName.Equals("SPT.Launcher", StringComparison.OrdinalIgnoreCase));
-                if (isServerRunning && !isLauncherRunning && !launcherAutoStarted)
-                {
-                    string launcherExe = Path.Combine(Properties.Settings.Default.server_path, "SPT.Launcher.exe");
-                    if (File.Exists(launcherExe))
-                    {
-                        try { Process.Start(launcherExe); launcherAutoStarted = true; }
-                        catch (Exception ex) { Debug.WriteLine("Auto-launch failed: " + ex.Message); }
-                    }
-                }
-                if (!isServerRunning)
-                    launcherAutoStarted = false;
 
                 if (Properties.Settings.Default.timedLauncherToggle)
                 {
@@ -2186,7 +2186,7 @@ namespace SPTMiniLauncher
                                 }
                                 else if (serverOptions[i].ToLower().Contains("open a profile"))
                                 {
-                                    string profilesFolder = Path.Combine(Properties.Settings.Default.server_path, "user\\profiles");
+                                    string profilesFolder = Path.Combine(Properties.Settings.Default.server_path, "user", "profiles");
                                     bool profilesFolderExists = Directory.Exists(profilesFolder);
                                     if (profilesFolderExists)
                                     {
@@ -2573,8 +2573,8 @@ namespace SPTMiniLauncher
                         {
                             label.Text = "Loading SPT, this may take a few";
                             label.Enabled = false;
-                            startLaunch(false);
                             isServerOnly = false;
+                            startLaunch(false);
                         }
                     }
 
@@ -2692,7 +2692,7 @@ namespace SPTMiniLauncher
                         }
                         else
                         {
-                            string modsFolder = Path.Combine(Properties.Settings.Default.server_path, "user\\mods");
+                            string modsFolder = Path.Combine(Properties.Settings.Default.server_path, "user", "mods");
                             if (Directory.Exists(modsFolder))
                             {
                                 try
@@ -2717,7 +2717,7 @@ namespace SPTMiniLauncher
                         }
                         else
                         {
-                            string modsFolder = Path.Combine(Properties.Settings.Default.server_path, "user\\mods");
+                            string modsFolder = Path.Combine(Properties.Settings.Default.server_path, "user", "mods");
                             if (Directory.Exists(modsFolder))
                             {
                                 try
@@ -2755,9 +2755,9 @@ namespace SPTMiniLauncher
                         }
                         else
                         {
-                            string pluginsFolder = Path.Combine(Properties.Settings.Default.server_path, "BepInEx\\plugins");
+                            string pluginsFolder = Path.Combine(Properties.Settings.Default.server_path, "BepInEx", "plugins");
                             if (!Directory.Exists(pluginsFolder))
-                                pluginsFolder = Path.Combine(Properties.Settings.Default.server_path, "..", "BepInEx\\plugins");
+                                pluginsFolder = Path.Combine(Properties.Settings.Default.server_path, "..", "BepInEx", "plugins");
                             if (Directory.Exists(pluginsFolder))
                             {
                                 try
@@ -2782,7 +2782,9 @@ namespace SPTMiniLauncher
                         }
                         else
                         {
-                            string modsFolder = Path.Combine(Properties.Settings.Default.server_path, "BepInEx\\plugins");
+                            string modsFolder = Path.Combine(Properties.Settings.Default.server_path, "BepInEx", "plugins");
+                            if (!Directory.Exists(modsFolder))
+                                modsFolder = Path.Combine(Properties.Settings.Default.server_path, "..", "BepInEx", "plugins");
                             if (Directory.Exists(modsFolder))
                             {
                                 try
@@ -2825,31 +2827,19 @@ namespace SPTMiniLauncher
                             {
                                 try
                                 {
-                                    Process.Start("explorer.exe", profilesFolder);
+                                    ProcessStartInfo newApp = new ProcessStartInfo();
+                                    newApp.WorkingDirectory = profilesFolder;
+                                    newApp.FileName = profilesFolder;
+                                    newApp.UseShellExecute = true;
+                                    newApp.Verb = "open";
+
+                                    Process.Start(newApp);
                                 }
                                 catch (Exception err)
                                 {
                                     Debug.WriteLine($"ERROR: {err.ToString()}");
                                     MessageBox.Show($"Oops! It seems like we received an error. If you're uncertain what it\'s about, please message the developer with a screenshot:\n\n{err.ToString()}", this.Text, MessageBoxButtons.OK);
                                 }
-                            }
-                        }
-                    }
-
-                    else if (label.Text.ToLower() ==
-                        "open root")
-                    {
-                        string rootFolder = Path.GetFullPath(Path.Combine(Properties.Settings.Default.server_path, ".."));
-                        if (Directory.Exists(rootFolder))
-                        {
-                            try
-                            {
-                                Process.Start("explorer.exe", rootFolder);
-                            }
-                            catch (Exception err)
-                            {
-                                Debug.WriteLine($"ERROR: {err.ToString()}");
-                                MessageBox.Show($"Oops! It seems like we received an error. If you're uncertain what it\'s about, please message the developer with a screenshot:\n\n{err.ToString()}", this.Text, MessageBoxButtons.OK);
                             }
                         }
                     }
@@ -3040,9 +3030,9 @@ namespace SPTMiniLauncher
             Properties.Settings.Default.Save();
         }
 
-        public void startLaunch(bool isServerOnly)
+        public void startLaunch(bool serverOnly)
         {
-            if (!isServerOnly)
+            if (!serverOnly)
             {
                 bool profileMatchesServerAccount = false;
 
@@ -3233,17 +3223,21 @@ namespace SPTMiniLauncher
 
             if (Properties.Settings.Default.timedLauncherToggle)
             {
-                Directory.SetCurrentDirectory(Properties.Settings.Default.server_path);
+                // SPT 4.x: o servidor precisa de uma consola real (chama GetConsoleMode no arranque).
+                // Redirecionar o stdout (RedirectStandardOutput=true) faz o SPT.Server crashar com
+                // "Unable to get console mode". Mas esconder a janela (CreateNoWindow=true) sem
+                // redirecionar funciona: o servidor recebe uma consola oculta própria e corre
+                // internamente, sem janela visível. Se o utilizador pedir "Display server output",
+                // mostramos a consola externa (não há forma de a embutir no SPT 4.x).
+                Directory.SetCurrentDirectory(Path.Combine(Properties.Settings.Default.server_path));
                 Process akiServer = new Process();
 
-                akiServer.StartInfo.WorkingDirectory = Properties.Settings.Default.server_path;
+                akiServer.StartInfo.WorkingDirectory = Path.Combine(Properties.Settings.Default.server_path);
                 akiServer.StartInfo.FileName = "SPT.Server.exe";
-                akiServer.StartInfo.CreateNoWindow = true;
                 akiServer.StartInfo.UseShellExecute = false;
-                akiServer.StartInfo.RedirectStandardOutput = true;
-                akiServer.StartInfo.StandardOutputEncoding = Encoding.UTF8;
+                akiServer.StartInfo.RedirectStandardOutput = false;
+                akiServer.StartInfo.CreateNoWindow = !Properties.Settings.Default.serverOutputting;
 
-                akiServer.OutputDataReceived += akiServer_OutputDataReceived;
                 akiServer.Exited += akiServer_Exited;
 
                 try
@@ -3253,15 +3247,6 @@ namespace SPTMiniLauncher
 
                     akiServerOutputter = new StringBuilder();
                     akiServer.Start();
-                    // SPT 4.0+: auto-launch the official SPT.Launcher so it waits for the server
-                    try
-                    {
-                        string launcherExe = Path.Combine(Properties.Settings.Default.server_path, "SPT.Launcher.exe");
-                        if (File.Exists(launcherExe))
-                            Process.Start(launcherExe);
-                    }
-                    catch (Exception lex) { Debug.WriteLine("Auto-launch launcher failed: " + lex.Message); }
-                    akiServer.BeginOutputReadLine();
 
                     checkWorker();
 
@@ -3289,14 +3274,6 @@ namespace SPTMiniLauncher
                 try
                 {
                     akiServer.Start();
-                    // SPT 4.0+: auto-launch the official SPT.Launcher so it waits for the server
-                    try
-                    {
-                        string launcherExe = Path.Combine(Properties.Settings.Default.server_path, "SPT.Launcher.exe");
-                        if (File.Exists(launcherExe))
-                            Process.Start(launcherExe);
-                    }
-                    catch (Exception lex) { Debug.WriteLine("Auto-launch launcher failed: " + lex.Message); }
                     checkWorker();
                 }
                 catch (Exception err)
@@ -3320,20 +3297,16 @@ namespace SPTMiniLauncher
             string akiData = Path.Combine(akiPath, "SPT_Data");
             if (Directory.Exists(akiData))
             {
-                string akiDataServer = akiData;
-                if (Directory.Exists(akiDataServer))
+                string akiDatabase = Path.Combine(akiData, "database");
+                if (Directory.Exists(akiDatabase))
                 {
-                    string akiDatabase = Path.Combine(akiDataServer, "database");
-                    if (Directory.Exists(akiDatabase))
+                    string akiServerJson = Path.Combine(akiDatabase, "server.json");
+                    if (File.Exists(akiServerJson))
                     {
-                        string akiServerJson = Path.Combine(akiDatabase, "server.json");
-                        if (File.Exists(akiServerJson))
-                        {
-                            string readJson = File.ReadAllText(akiServerJson);
-                            JObject parsedJson = JObject.Parse(readJson);
-                            akiPort = Convert.ToInt32(parsedJson["port"]);
-                            ip_address = (string)parsedJson["ip"];
-                        }
+                        string readJson = File.ReadAllText(akiServerJson);
+                        JObject parsedJson = JObject.Parse(readJson);
+                        akiPort = Convert.ToInt32(parsedJson["port"]);
+                        ip_address = (string)parsedJson["ip"];
                     }
                 }
             }
@@ -3383,28 +3356,36 @@ namespace SPTMiniLauncher
                 if (index != -1)
                 {
                     aid = aid.Substring(index, aid.Length).Trim();
-                    _tarkov.FileName = Path.Combine(Properties.Settings.Default.server_path, "EscapeFromTarkov.exe");
+                    _tarkov.FileName = Path.Combine(Properties.Settings.Default.server_path, "..", "EscapeFromTarkov.exe");
                     if (akiPort != 0)
                     {
-                        _tarkov.Arguments = $"-token={aid} -config={{\"BackendUrl\":\"http://{ip_address}:{akiPort}\",\"Version\":\"live\"}}";
+                        _tarkov.Arguments = $"-force-gfx-jobs native " +
+                                            $"-token={aid} " +
+                                            $"-config={{'BackendUrl':'https://{ip_address}:{akiPort}','Version':'live','MatchingVersion':'live'}}";
                     }
                     else
                     {
 
-                        _tarkov.Arguments = $"-token={aid} -config={{\"BackendUrl\":\"http://127.0.0.1:6969\",\"Version\":\"live\"}}";
+                        _tarkov.Arguments = $"-force-gfx-jobs native " +
+                                            $"-token={aid} " +
+                                            $"-config={{'BackendUrl':'https://127.0.0.1:6969','Version':'live','MatchingVersion':'live'}}";
                     }
                 }
                 else
                 {
-                    _tarkov.FileName = Path.Combine(Properties.Settings.Default.server_path, "EscapeFromTarkov.exe");
+                    _tarkov.FileName = Path.Combine(Properties.Settings.Default.server_path, "..", "EscapeFromTarkov.exe");
                     if (akiPort != 0)
                     {
-                        _tarkov.Arguments = $"-token={Properties.Settings.Default.currentProfileAID} -config={{\"BackendUrl\":\"http://{ip_address}:{akiPort}\",\"Version\":\"live\"}}";
+                        _tarkov.Arguments = $"-force-gfx-jobs native " +
+                                            $"-token={Properties.Settings.Default.currentProfileAID} " +
+                                            $"-config={{'BackendUrl':'https://{ip_address}:{akiPort}','Version':'live','MatchingVersion':'live'}}";
                     }
                     else
                     {
 
-                        _tarkov.Arguments = $"-token={Properties.Settings.Default.currentProfileAID} -config={{\"BackendUrl\":\"http://127.0.0.1:6969\",\"Version\":\"live\"}}";
+                        _tarkov.Arguments = $"-force-gfx-jobs native " +
+                                            $"-token={Properties.Settings.Default.currentProfileAID} " +
+                                            $"-config={{'BackendUrl':'https://127.0.0.1:6969','Version':'live','MatchingVersion':'live'}}";
                     }
                 }
 
@@ -3421,7 +3402,7 @@ namespace SPTMiniLauncher
             else
             {
                 Process akiLauncher = new Process();
-                akiLauncher.StartInfo.WorkingDirectory = Properties.Settings.Default.server_path;
+                akiLauncher.StartInfo.WorkingDirectory = Path.Combine(Properties.Settings.Default.server_path);
                 akiLauncher.StartInfo.FileName = Path.Combine(Properties.Settings.Default.server_path, "SPT.Launcher.exe");
                 akiLauncher.StartInfo.CreateNoWindow = false;
 
@@ -3751,296 +3732,129 @@ namespace SPTMiniLauncher
             }
         }
 
-        public async void killProcesses()
+        public async Task killProcesses()
         {
             Control stopButton = findRun(false, "stop spt");
             bool akiRunning = isAKIRunning();
 
             if (!akiRunning)
             {
-                stopButton.Invoke((MethodInvoker)(() => { stopButton.Text = "SPT is not running!"; }));
+                stopButton?.Invoke((MethodInvoker)(() => { stopButton.Text = "SPT is not running!"; }));
                 await Task.Delay(1500);
-                stopButton.Invoke((MethodInvoker)(() => { stopButton.Text = "Stop SPT"; }));
+                stopButton?.Invoke((MethodInvoker)(() => {
+                    stopButton.Text = "Stop SPT";
+                    stopButton.ForeColor = Color.IndianRed;
+                }));
+                return;
             }
-            else
+
+            globalProcessDetector?.CancelAsync(); globalProcessDetector?.Dispose(); globalProcessDetector = null;
+            TarkovEndDetector?.CancelAsync(); TarkovEndDetector?.Dispose(); TarkovEndDetector = null;
+            TarkovProcessDetector?.CancelAsync(); TarkovProcessDetector?.Dispose(); TarkovProcessDetector = null;
+            CheckServerWorker?.CancelAsync(); CheckServerWorker?.Dispose(); CheckServerWorker = null;
+
+            if (Directory.Exists(Properties.Settings.Default.server_path) && Properties.Settings.Default.clearCache == 2)
             {
-                if (globalProcessDetector != null)
+                string cacheFolder = Path.Combine(Properties.Settings.Default.server_path, "user", "cache");
+                if (Directory.Exists(cacheFolder))
                 {
-                    globalProcessDetector.CancelAsync();
-                    globalProcessDetector.Dispose();
-                    globalProcessDetector = null;
-                }
-
-                if (TarkovEndDetector != null)
-                {
-                    TarkovEndDetector.CancelAsync();
-                    TarkovEndDetector.Dispose();
-                    TarkovEndDetector = null;
-                }
-
-                if (TarkovProcessDetector != null)
-                {
-                    TarkovProcessDetector.CancelAsync();
-                    TarkovProcessDetector.Dispose();
-                    TarkovProcessDetector = null;
-                }
-
-                if (CheckServerWorker != null)
-                {
-                    CheckServerWorker.CancelAsync();
-                    CheckServerWorker.Dispose();
-                    CheckServerWorker = null;
-                }
-
-                string akiServerProcess = "SPT.Server";
-                string akiLauncherProcess = "SPT.Launcher";
-                string eftProcess = "EscapeFromTarkov";
-                bool akiServerTerminated = false;
-                bool akiLauncherTerminated = false;
-                bool eftTerminated = false;
-
-                if (Directory.Exists(Properties.Settings.Default.server_path))
-                {
-                    if (Properties.Settings.Default.clearCache == 2)
+                    try { Directory.Delete(cacheFolder, true); }
+                    catch (Exception err)
                     {
-                        string cacheFolder = Path.Combine(Properties.Settings.Default.server_path, "user\\cache");
-                        if (Directory.Exists(cacheFolder))
-                        {
-                            try
-                            {
-                                Directory.Delete(cacheFolder, true);
-                            }
-                            catch (Exception err)
-                            {
-                                Debug.WriteLine($"ERROR: {err.ToString()}");
-                                MessageBox.Show($"Oops! It seems like we received an error. If you're uncertain what it\'s about, please message the developer with a screenshot:\n\n{err.ToString()}", this.Text, MessageBoxButtons.OK);
-                            }
-                        }
+                        Debug.WriteLine($"ERROR: {err}");
+                        MessageBox.Show($"Oops! Error clearing cache:\n\n{err}", Text, MessageBoxButtons.OK);
                     }
-                }
-
-                Control statusButton = findRun(true, "spt is running!");
-                if (statusButton != null)
-                {
-                    statusButton.Invoke((MethodInvoker)(() => { statusButton.Text = "Attempting to exit SPT"; }));
-                    stopButton.Invoke((MethodInvoker)(() => { stopButton.Enabled = false; }));
-                }
-                else
-                {
-                    statusButton = findRun(true, "loading spt");
-                    if (statusButton != null)
-                    {
-                        statusButton.Invoke((MethodInvoker)(() => { statusButton.Text = "Attempting to exit SPT"; }));
-                        stopButton.Invoke((MethodInvoker)(() => { stopButton.Enabled = false; }));
-                    }
-                }
-
-                try
-                {
-                    Process[] procs = Process.GetProcessesByName(akiServerProcess);
-                    if (procs != null && procs.Length > 0)
-                    {
-                        foreach (Process aki in procs)
-                        {
-                            if (!aki.HasExited)
-                            {
-                                if (!aki.CloseMainWindow())
-                                {
-                                    try
-                                    {
-                                        aki.Kill();
-                                    }
-                                    catch (Exception ex)
-                                    {
-                                        if (ex is System.ComponentModel.Win32Exception win32Exception && win32Exception.Message == "Access is denied")
-                                        {
-                                            Console.WriteLine("Controlled exception access is denied occurred. If administrator account, ignore");
-                                        }
-                                    }
-                                    aki.WaitForExit();
-                                }
-                                else
-                                {
-                                    aki.WaitForExit();
-                                }
-                            }
-                        }
-                    }
-                }
-                catch (Exception err)
-                {
-                    Debug.WriteLine($"TERMINATION FAILURE OF AKI SERVER (IGNORE): {err.ToString()}");
-                }
-
-                await Task.Delay(200);
-
-                try
-                {
-                    Process[] procs = Process.GetProcessesByName(akiLauncherProcess);
-                    if (procs != null && procs.Length > 0)
-                    {
-                        foreach (Process aki in procs)
-                        {
-                            if (!aki.HasExited)
-                            {
-                                if (!aki.CloseMainWindow())
-                                {
-                                    try
-                                    {
-                                        aki.Kill();
-                                    }
-                                    catch (Exception ex)
-                                    {
-                                        if (ex is System.ComponentModel.Win32Exception win32Exception && win32Exception.Message == "Access is denied")
-                                        {
-                                            Console.WriteLine("Controlled exception access is denied occurred. If administrator account, ignore");
-                                        }
-                                    }
-                                    aki.WaitForExit();
-                                }
-                                else
-                                {
-                                    aki.WaitForExit();
-                                }
-                            }
-                        }
-                    }
-                }
-                catch (Exception err)
-                {
-                    Debug.WriteLine($"TERMINATION FAILURE OF AKI LAUNCHER (IGNORE): {err.ToString()}");
-                }
-
-                await Task.Delay(200);
-
-                try
-                {
-                    Process[] procs = Process.GetProcessesByName(eftProcess);
-                    if (procs != null && procs.Length > 0)
-                    {
-                        foreach (Process aki in procs)
-                        {
-                            if (!aki.HasExited)
-                            {
-                                if (!aki.CloseMainWindow())
-                                {
-                                    try
-                                    {
-                                        aki.Kill();
-                                    }
-                                    catch (Exception ex)
-                                    {
-                                        if (ex is System.ComponentModel.Win32Exception win32Exception && win32Exception.Message == "Access is denied")
-                                        {
-                                            Console.WriteLine("Controlled exception access is denied occurred. If administrator account, ignore");
-                                        }
-                                    }
-                                    aki.WaitForExit();
-                                }
-                                else
-                                {
-                                    aki.WaitForExit();
-                                }
-                            }
-                        }
-                    }
-                }
-                catch (Exception err)
-                {
-                    Debug.WriteLine($"TERMINATION FAILURE OF AKI LAUNCHER (IGNORE): {err.ToString()}");
-                }
-
-                await Task.Delay(500);
-
-                try
-                {
-                    Process[] procs1 = Process.GetProcessesByName(akiServerProcess);
-                    if (procs1 != null && procs1.Length > 0)
-                    {
-                    }
-                    else
-                    {
-                        akiServerTerminated = true;
-                    }
-
-                    Process[] procs2 = Process.GetProcessesByName(akiLauncherProcess);
-                    if (procs2 != null && procs2.Length > 0)
-                    {
-                    }
-                    else
-                    {
-                        akiLauncherTerminated = true;
-                    }
-
-                    Process[] procs3 = Process.GetProcessesByName(eftProcess);
-                    if (procs3 != null && procs3.Length > 0)
-                    {
-                    }
-                    else
-                    {
-                        eftTerminated = true;
-                    }
-
-                    Control attemptedButton = findRun(false, "attempting to exit");
-
-                    if (akiServerTerminated && akiLauncherTerminated && eftTerminated)
-                    {
-                        if (attemptedButton != null)
-                        {
-                            attemptedButton.Invoke((MethodInvoker)(() => { attemptedButton.Text = "SPT successfully exited, resetting"; }));
-                            await Task.Delay(1000);
-                            attemptedButton.Invoke((MethodInvoker)(() => { attemptedButton.Enabled = true; }));
-                            attemptedButton.Invoke((MethodInvoker)(() => { attemptedButton.Text = "Launch SPT"; }));
-                        }
-                    }
-                    else
-                    {
-                        if (attemptedButton != null)
-                        {
-                            attemptedButton.Invoke((MethodInvoker)(() => { attemptedButton.Text = "Termination failed; one or more instances did not exit"; }));
-                            await Task.Delay(1000);
-                            attemptedButton.Invoke((MethodInvoker)(() => { attemptedButton.Enabled = true; }));
-                            attemptedButton.Invoke((MethodInvoker)(() => { attemptedButton.Text = "Launch SPT"; }));
-                        }
-                    }
-                }
-                catch (Exception err)
-                {
-                    Debug.WriteLine($"TERMINATION FAILURE (IGNORE): {err.ToString()}");
-                }
-
-                stopButton.Invoke((MethodInvoker)(() => { stopButton.Enabled = true; }));
-                Control cacheBtn = findCache();
-                if (cacheBtn != null)
-                {
-                    cacheBtn.Invoke((MethodInvoker)(() => { cacheBtn.Text = "Clear cache"; }));
-                }
-
-                try
-                {
-                    resetRunButton();
-                    clearOutput();
-
-                    displayServerStatus("stopping");
-                    await Task.Delay(500);
-                    displayServerStatus("stopped");
-                    await Task.Delay(1000);
-                    displayServerStatus("idle");
-
-                    Console.WriteLine("All processes successfully killed");
-                    isServerOnly = false;
-
-                    if (Properties.Settings.Default.closeOnQuit)
-                        Application.Exit();
-
-                    statusButton.Invoke((MethodInvoker)(() => { statusButton.Enabled = true; }));
-                }
-                catch (Exception err)
-                {
-                    Debug.WriteLine($"DISPOSE FAILURE (IGNORE): {err.ToString()}");
                 }
             }
-            
+
+            Control statusButton = findRun(true, "spt is running!") ?? findRun(true, "loading spt");
+            if (statusButton != null)
+            {
+                statusButton.Invoke((MethodInvoker)(() => { statusButton.Text = "Attempting to exit SPT"; }));
+                stopButton?.Invoke((MethodInvoker)(() => { stopButton.Enabled = false; }));
+            }
+
+            string[] processNames = { "EscapeFromTarkov", "SPT.Launcher", "SPT.Server" };
+            foreach (string procName in processNames)
+            {
+                await TerminateProcessGroupAsync(procName);
+            }
+
+            bool allTerminated = processNames.All(p => Process.GetProcessesByName(p).Length == 0);
+
+            Control attemptedButton = findRun(false, "attempting to exit");
+            if (attemptedButton != null)
+            {
+                string msg = allTerminated
+                    ? "SPT successfully exited, resetting"
+                    : "Termination failed; one or more instances did not exit";
+
+                attemptedButton.Invoke((MethodInvoker)(() => { attemptedButton.Text = msg; }));
+                await Task.Delay(1000);
+                attemptedButton.Invoke((MethodInvoker)(() => {
+                    attemptedButton.Enabled = true;
+                    attemptedButton.Text = "Launch SPT";
+                }));
+            }
+
+            stopButton?.Invoke((MethodInvoker)(() => { stopButton.Enabled = true; }));
+
+            Control cacheBtn = findCache();
+            if (cacheBtn != null) cacheBtn.Invoke((MethodInvoker)(() => { cacheBtn.Text = "Clear cache"; }));
+
+            try
+            {
+                resetRunButton();
+                clearOutput();
+
+                displayServerStatus("stopping");
+                await Task.Delay(500);
+                displayServerStatus("stopped");
+                await Task.Delay(1000);
+                displayServerStatus("idle");
+
+                Console.WriteLine("All processes successfully killed");
+                isServerOnly = false;
+
+                if (Properties.Settings.Default.closeOnQuit)
+                    Application.Exit();
+
+                statusButton?.Invoke((MethodInvoker)(() => { statusButton.Enabled = true; }));
+            }
+            catch (Exception err)
+            {
+                Debug.WriteLine($"DISPOSE FAILURE (IGNORE): {err}");
+            }
+        }
+
+        private async Task TerminateProcessGroupAsync(string processName)
+        {
+            try
+            {
+                Process[] procs = Process.GetProcessesByName(processName);
+                foreach (Process proc in procs)
+                {
+                    using (proc)
+                    {
+                        if (proc.HasExited) continue;
+                        if (!proc.CloseMainWindow())
+                        {
+                            proc.Kill();
+                        }
+
+                        var waitTask = Task.Run(() => proc.WaitForExit(3000));
+                        await waitTask;
+                        if (!proc.HasExited)
+                        {
+                            proc.Kill();
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Error terminating {processName}: {ex.Message}");
+            }
         }
 
         public void checkWorker()
@@ -4073,7 +3887,7 @@ namespace SPTMiniLauncher
         private void CheckServerWorker_DoWork(object sender, DoWorkEventArgs e)
         {
             int akiPort;
-            string portPath = Path.Combine(Properties.Settings.Default.server_path, "SPT_Data\\database\\server.json");
+            string portPath = Path.Combine(Properties.Settings.Default.server_path, "SPT_Data", "database", "server.json");
             bool portExists = File.Exists(portPath);
             if (portExists)
             {
@@ -4160,37 +3974,106 @@ namespace SPTMiniLauncher
                 displayServerStatus("idle");
                 return false;
             }
-            else
+
+            // SPT 4.x pode ligar o webserver a outro IP que não o loopback (ex: Radmin VPN / LAN).
+            // Por isso tentamos vários candidatos em vez de "127.0.0.1" hardcoded.
+            foreach (string ip in GetCandidateIPs())
             {
                 try
                 {
                     using (var client = new TcpClient())
                     {
-                        if (CheckServerWorker != null)
-                            CheckServerWorker.Dispose();
-
-                        client.Connect("127.0.0.1" /* GetLocalIPAddress() */, Properties.Settings.Default.usePort);
+                        var connectTask = client.ConnectAsync(ip, port);
+                        if (!connectTask.Wait(700))
+                            continue; // sem resposta a tempo, tenta o próximo IP
 
                         if (!isServerOnly)
-                            runLauncher();
+                        {
+                            try
+                            {
+                                if (this.IsHandleCreated)
+                                    this.Invoke((MethodInvoker)(() => { runLauncher(); }));
+                                else
+                                    runLauncher();
+                            }
+                            catch (Exception launcherErr)
+                            {
+                                Debug.WriteLine($"LAUNCHER AUTO-START FAILURE: {launcherErr}");
+                                try
+                                {
+                                    if (this.IsHandleCreated)
+                                        this.BeginInvoke((MethodInvoker)(() =>
+                                            showError($"Server detected on {ip}:{port}, but failed to auto-start the SPT Launcher:\n\n{launcherErr.Message}")));
+                                }
+                                catch { }
+                            }
+                        }
 
+                        Console.WriteLine($"Server detected on {ip}:{port}!");
                         confirmLaunched();
                         return true;
                     }
                 }
-                catch (System.Net.Sockets.SocketException ex)
+                catch (Exception ex)
                 {
-                    if (ex is System.Net.Sockets.SocketException)
-                    {
-                        if (!hasStopped)
-                            displayServerStatus("loading");
+                    Debug.WriteLine($"PORT CHECK {ip}:{port} failed: {ex.Message}");
+                }
+            }
 
-                        Console.WriteLine($"Server is not running... waiting!");
-                        return false;
+            if (!hasStopped)
+                displayServerStatus("loading");
+
+            Console.WriteLine("Server is not running... waiting!");
+            return false;
+        }
+
+        public List<string> GetCandidateIPs()
+        {
+            List<string> candidates = new List<string>();
+            candidates.Add("127.0.0.1");
+
+            // IP configurado do server (SPT_Data/database/server.json)
+            try
+            {
+                string portPath = Path.Combine(Properties.Settings.Default.server_path, "SPT_Data", "database", "server.json");
+                if (File.Exists(portPath))
+                {
+                    JObject obj = JObject.Parse(File.ReadAllText(portPath));
+                    string ip = (string)obj["ip"];
+                    if (!string.IsNullOrEmpty(ip) && !candidates.Contains(ip))
+                        candidates.Add(ip);
+                }
+            }
+            catch (Exception ex) { Debug.WriteLine($"CANDIDATE-IP server.json: {ex.Message}"); }
+
+            // URL que o próprio SPT.Launcher usa (user/launcher/config.json) — ex: Radmin VPN
+            try
+            {
+                string launcherCfg = Path.Combine(Properties.Settings.Default.server_path, "user", "launcher", "config.json");
+                if (File.Exists(launcherCfg))
+                {
+                    JObject obj = JObject.Parse(File.ReadAllText(launcherCfg));
+                    string url = (string)obj["Server"]["Url"];
+                    if (!string.IsNullOrEmpty(url))
+                    {
+                        string host = new Uri(url).Host;
+                        if (!string.IsNullOrEmpty(host) && !candidates.Contains(host))
+                            candidates.Add(host);
                     }
                 }
             }
-            return false;
+            catch (Exception ex) { Debug.WriteLine($"CANDIDATE-IP launcher config: {ex.Message}"); }
+
+            // IP local da máquina (LAN)
+            try
+            {
+                string lanIp = GetLocalIPAddress();
+                if (!string.IsNullOrEmpty(lanIp) && !candidates.Contains(lanIp))
+                    candidates.Add(lanIp);
+            }
+            catch { }
+
+            return candidates;
         }
 
         public void confirmLaunched()
@@ -4784,6 +4667,11 @@ namespace SPTMiniLauncher
         }
 
         private void boxServers_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void boxServerPlaceholder_Click(object sender, EventArgs e)
         {
 
         }

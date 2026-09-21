@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -244,6 +244,8 @@ namespace SPTMiniLauncher
 
                 // Check folders
                 string bepinFolder = Path.Combine(Properties.Settings.Default.server_path, "BepInEx");
+                    if (!Directory.Exists(bepinFolder))
+                        bepinFolder = Path.Combine(Properties.Settings.Default.server_path, "..", "BepInEx");
                 bool bepinFolderExists = Directory.Exists(bepinFolder);
                 if (bepinFolderExists)
                 {
@@ -375,6 +377,8 @@ namespace SPTMiniLauncher
 
             // Check folders
             string bepinFolder = Path.Combine(Properties.Settings.Default.server_path, "BepInEx");
+                    if (!Directory.Exists(bepinFolder))
+                        bepinFolder = Path.Combine(Properties.Settings.Default.server_path, "..", "BepInEx");
             bool bepinFolderExists = Directory.Exists(bepinFolder);
             if (bepinFolderExists)
             {
@@ -561,6 +565,8 @@ namespace SPTMiniLauncher
             List<string> folderMods = new List<string>();
 
             string bepinFolder = Path.Combine(Properties.Settings.Default.server_path, "BepInEx");
+                    if (!Directory.Exists(bepinFolder))
+                        bepinFolder = Path.Combine(Properties.Settings.Default.server_path, "..", "BepInEx");
             bool bepinFolderExists = Directory.Exists(bepinFolder);
             if (bepinFolderExists)
             {
@@ -715,6 +721,8 @@ namespace SPTMiniLauncher
                     if (parentName == "panelclientmods")
                     {
                         string bepinFolder = Path.Combine(Properties.Settings.Default.server_path, "BepInEx");
+                    if (!Directory.Exists(bepinFolder))
+                        bepinFolder = Path.Combine(Properties.Settings.Default.server_path, "..", "BepInEx");
                         bool bepinFolderExists = Directory.Exists(bepinFolder);
                         if (bepinFolderExists)
                         {
@@ -782,6 +790,8 @@ namespace SPTMiniLauncher
                         if (parentName == "panelclientmods")
                         {
                             string bepinFolder = Path.Combine(Properties.Settings.Default.server_path, "BepInEx");
+                    if (!Directory.Exists(bepinFolder))
+                        bepinFolder = Path.Combine(Properties.Settings.Default.server_path, "..", "BepInEx");
                             bool bepinFolderExists = Directory.Exists(bepinFolder);
                             if (bepinFolderExists)
                             {
@@ -789,16 +799,31 @@ namespace SPTMiniLauncher
                                 bool pluginsFolderExists = Directory.Exists(pluginsFolder);
                                 if (pluginsFolderExists)
                                 {
+                                    string relativePath = label.Text.Substring(3);
+                                    string fullPath = Path.Combine(pluginsFolder, relativePath);
+
                                     if (!label.Text.EndsWith(".dll"))
                                     {
-                                        ProcessStartInfo newApp = new ProcessStartInfo();
-                                        newApp.WorkingDirectory = pluginsFolder;
-                                        newApp.FileName = Path.GetFileName(label.Text.Substring(3));
-                                        newApp.UseShellExecute = true;
-                                        newApp.Verb = "open";
-                                        Console.WriteLine(label.Text.Substring(3));
-
-                                        Process.Start(newApp);
+                                        if (Directory.Exists(fullPath))
+                                        {
+                                            Process.Start(new ProcessStartInfo
+                                            {
+                                                FileName = fullPath,
+                                                UseShellExecute = true
+                                            });
+                                        }
+                                    }
+                                    else
+                                    {
+                                        if (File.Exists(fullPath))
+                                        {
+                                            Process.Start(new ProcessStartInfo
+                                            {
+                                                FileName = "explorer.exe",
+                                                Arguments = $"/select,\"{fullPath}\"",
+                                                UseShellExecute = true
+                                            });
+                                        }
                                     }
                                 }
                             }
@@ -871,6 +896,8 @@ namespace SPTMiniLauncher
                 if (parentName == "panelclientmods")
                 {
                     string bepinFolder = Path.Combine(Properties.Settings.Default.server_path, "BepInEx");
+                    if (!Directory.Exists(bepinFolder))
+                        bepinFolder = Path.Combine(Properties.Settings.Default.server_path, "..", "BepInEx");
                     bool bepinFolderExists = Directory.Exists(bepinFolder);
                     if (bepinFolderExists)
                     {
@@ -878,14 +905,31 @@ namespace SPTMiniLauncher
                         bool pluginsFolderExists = Directory.Exists(pluginsFolder);
                         if (pluginsFolderExists)
                         {
+                            string relativePath = label.Text.Substring(3);
+                            string fullPath = Path.Combine(pluginsFolder, relativePath);
+
                             if (!label.Text.EndsWith(".dll"))
                             {
-                                ProcessStartInfo newApp = new ProcessStartInfo();
-                                newApp.WorkingDirectory = pluginsFolder;
-                                newApp.FileName = Path.GetFileName(label.Text.Substring(3));
-                                newApp.UseShellExecute = true;
-                                newApp.Verb = "open";
-                                Process.Start(newApp);
+                                if (Directory.Exists(fullPath))
+                                {
+                                    Process.Start(new ProcessStartInfo
+                                    {
+                                        FileName = fullPath,
+                                        UseShellExecute = true
+                                    });
+                                }
+                            }
+                            else
+                            {
+                                if (File.Exists(fullPath))
+                                {
+                                    Process.Start(new ProcessStartInfo
+                                    {
+                                        FileName = "explorer.exe",
+                                        Arguments = $"/select,\"{fullPath}\"",
+                                        UseShellExecute = true
+                                    });
+                                }
                             }
                         }
                     }

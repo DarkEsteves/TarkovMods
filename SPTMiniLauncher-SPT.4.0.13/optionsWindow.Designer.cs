@@ -706,6 +706,7 @@
             this.panelImportExistingConfig.TabStop = false;
             this.panelImportExistingConfig.Text = "Import existing configuration";
             this.optionsToolTip.SetToolTip(this.panelImportExistingConfig, "If enabled, SPT Launcher will close when the Aki Server & Launcher close.");
+            this.panelImportExistingConfig.Visible = false;
             // 
             // btnImportExistingConfig
             // 
@@ -1123,6 +1124,7 @@
             this.tabTimeDisplay.TabIndex = 22;
             this.tabTimeDisplay.Text = "Time Display";
             this.tabTimeDisplay.UseVisualStyleBackColor = false;
+            this.tabTimeDisplay.Visible = false;
             this.tabTimeDisplay.Click += new System.EventHandler(this.tabTimeDisplay_Click);
             // 
             // panelTimeDisplay

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -73,7 +73,7 @@ namespace SPTMiniLauncher
 
         private void bConfigs_Click(object sender, EventArgs e)
         {
-            string relevantFolder = Path.Combine(fullServerPath, "SPT_Data", "Server", "configs");
+            string relevantFolder = Path.Combine(fullServerPath, "SPT_Data", "configs");
             bool exists = Directory.Exists(relevantFolder);
             if (exists)
                 Process.Start(relevantFolder);
@@ -81,7 +81,7 @@ namespace SPTMiniLauncher
 
         private void bDatabase_Click(object sender, EventArgs e)
         {
-            string relevantFolder = Path.Combine(fullServerPath, "SPT_Data", "Server", "database");
+            string relevantFolder = Path.Combine(fullServerPath, "SPT_Data", "database");
             bool exists = Directory.Exists(relevantFolder);
             if (exists)
                 Process.Start(relevantFolder);
@@ -89,7 +89,7 @@ namespace SPTMiniLauncher
 
         private void bBots_Click(object sender, EventArgs e)
         {
-            string relevantFolder = Path.Combine(fullServerPath, "SPT_Data", "Server", "database", "bots");
+            string relevantFolder = Path.Combine(fullServerPath, "SPT_Data", "database", "bots");
             bool exists = Directory.Exists(relevantFolder);
             if (exists)
                 Process.Start(relevantFolder);
@@ -97,7 +97,7 @@ namespace SPTMiniLauncher
 
         private void bHideout_Click(object sender, EventArgs e)
         {
-            string relevantFolder = Path.Combine(fullServerPath, "SPT_Data", "Server", "database", "hideout");
+            string relevantFolder = Path.Combine(fullServerPath, "SPT_Data", "database", "hideout");
             bool exists = Directory.Exists(relevantFolder);
             if (exists)
                 Process.Start(relevantFolder);
@@ -105,7 +105,7 @@ namespace SPTMiniLauncher
 
         private void bLocales_Click(object sender, EventArgs e)
         {
-            string relevantFolder = Path.Combine(fullServerPath, "SPT_Data", "Server", "database", "locales");
+            string relevantFolder = Path.Combine(fullServerPath, "SPT_Data", "database", "locales");
             bool exists = Directory.Exists(relevantFolder);
             if (exists)
                 Process.Start(relevantFolder);
@@ -113,7 +113,7 @@ namespace SPTMiniLauncher
 
         private void bMaps_Click(object sender, EventArgs e)
         {
-            string relevantFolder = Path.Combine(fullServerPath, "SPT_Data", "Server", "database", "locations");
+            string relevantFolder = Path.Combine(fullServerPath, "SPT_Data", "database", "locations");
             bool exists = Directory.Exists(relevantFolder);
             if (exists)
                 Process.Start(relevantFolder);
@@ -121,7 +121,7 @@ namespace SPTMiniLauncher
 
         private void bLoot_Click(object sender, EventArgs e)
         {
-            string relevantFolder = Path.Combine(fullServerPath, "SPT_Data", "Server", "database", "loot");
+            string relevantFolder = Path.Combine(fullServerPath, "SPT_Data", "database", "loot");
             bool exists = Directory.Exists(relevantFolder);
             if (exists)
                 Process.Start(relevantFolder);
@@ -129,7 +129,7 @@ namespace SPTMiniLauncher
 
         private void bMatch_Click(object sender, EventArgs e)
         {
-            string relevantFolder = Path.Combine(fullServerPath, "SPT_Data", "Server", "database", "match");
+            string relevantFolder = Path.Combine(fullServerPath, "SPT_Data", "database", "match");
             bool exists = Directory.Exists(relevantFolder);
             if (exists)
                 Process.Start(relevantFolder);
@@ -137,7 +137,7 @@ namespace SPTMiniLauncher
 
         private void bTemplates_Click(object sender, EventArgs e)
         {
-            string relevantFolder = Path.Combine(fullServerPath, "SPT_Data", "Server", "database", "templates");
+            string relevantFolder = Path.Combine(fullServerPath, "SPT_Data", "database", "templates");
             bool exists = Directory.Exists(relevantFolder);
             if (exists)
                 Process.Start(relevantFolder);
@@ -145,7 +145,7 @@ namespace SPTMiniLauncher
 
         private void bTraders_Click(object sender, EventArgs e)
         {
-            string relevantFolder = Path.Combine(fullServerPath, "SPT_Data", "Server", "database", "traders");
+            string relevantFolder = Path.Combine(fullServerPath, "SPT_Data", "database", "traders");
             bool exists = Directory.Exists(relevantFolder);
             if (exists)
                 Process.Start(relevantFolder);
@@ -154,6 +154,8 @@ namespace SPTMiniLauncher
         private void bBepCache_Click(object sender, EventArgs e)
         {
             string relevantFolder = Path.Combine(fullServerPath, "BepInEx", "config");
+            if (!Directory.Exists(relevantFolder))
+                relevantFolder = Path.Combine(fullServerPath, "..", "BepInEx", "config");
             bool exists = Directory.Exists(relevantFolder);
             if (exists)
                 Process.Start(relevantFolder);
@@ -162,6 +164,8 @@ namespace SPTMiniLauncher
         private void bBepPlugins_Click(object sender, EventArgs e)
         {
             string relevantFolder = Path.Combine(fullServerPath, "BepInEx", "plugins");
+            if (!Directory.Exists(relevantFolder))
+                relevantFolder = Path.Combine(fullServerPath, "..", "BepInEx", "plugins");
             bool exists = Directory.Exists(relevantFolder);
             if (exists)
                 Process.Start(relevantFolder);
@@ -201,7 +205,7 @@ namespace SPTMiniLauncher
 
         private void bFilesGlobals_Click(object sender, EventArgs e)
         {
-            string relevantFile = Path.Combine(fullServerPath, "SPT_Data", "Server", "database", "globals.json");
+            string relevantFile = Path.Combine(fullServerPath, "SPT_Data", "database", "globals.json");
             bool exists = File.Exists(relevantFile);
             if (exists)
                 Process.Start(relevantFile);
@@ -209,7 +213,7 @@ namespace SPTMiniLauncher
 
         private void bFilesServer_Click(object sender, EventArgs e)
         {
-            string relevantFile = Path.Combine(fullServerPath, "SPT_Data", "Server", "database", "server.json");
+            string relevantFile = Path.Combine(fullServerPath, "SPT_Data", "database", "server.json");
             bool exists = File.Exists(relevantFile);
             if (exists)
                 Process.Start(relevantFile);
@@ -217,7 +221,7 @@ namespace SPTMiniLauncher
 
         private void bFilesSettings_Click(object sender, EventArgs e)
         {
-            string relevantFile = Path.Combine(fullServerPath, "SPT_Data", "Server", "database", "settings.json");
+            string relevantFile = Path.Combine(fullServerPath, "SPT_Data", "database", "settings.json");
             bool exists = File.Exists(relevantFile);
             if (exists)
                 Process.Start(relevantFile);
@@ -225,7 +229,7 @@ namespace SPTMiniLauncher
 
         private void bFilesItems_Click(object sender, EventArgs e)
         {
-            string relevantFile = Path.Combine(fullServerPath, "SPT_Data", "Server", "database", "templates", "items.json");
+            string relevantFile = Path.Combine(fullServerPath, "SPT_Data", "database", "templates", "items.json");
             bool exists = File.Exists(relevantFile);
             if (exists)
                 Process.Start(relevantFile);
@@ -233,7 +237,7 @@ namespace SPTMiniLauncher
 
         private void bFilesQuests_Click(object sender, EventArgs e)
         {
-            string relevantFile = Path.Combine(fullServerPath, "SPT_Data", "Server", "database", "templates", "quests.json");
+            string relevantFile = Path.Combine(fullServerPath, "SPT_Data", "database", "templates", "quests.json");
             bool exists = File.Exists(relevantFile);
             if (exists)
                 Process.Start(relevantFile);
@@ -241,7 +245,7 @@ namespace SPTMiniLauncher
 
         private void bFilesProfiles_Click(object sender, EventArgs e)
         {
-            string relevantFile = Path.Combine(fullServerPath, "SPT_Data", "Server", "database", "templates", "character.json");
+            string relevantFile = Path.Combine(fullServerPath, "SPT_Data", "database", "templates", "character.json");
             bool exists = File.Exists(relevantFile);
             if (exists)
                 Process.Start(relevantFile);

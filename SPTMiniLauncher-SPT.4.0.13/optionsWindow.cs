@@ -1,4 +1,4 @@
-﻿using Microsoft.WindowsAPICodePack.Dialogs;
+// using Microsoft.WindowsAPICodePack.Dialogs;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
@@ -58,7 +58,7 @@ namespace SPTMiniLauncher
             if (Properties.Settings.Default.server_path != null)
             {
                 // Setting up global boolean for mimicking "isLoneServer" functionality
-                string TarkovPath = Path.Combine(Properties.Settings.Default.server_path, "EscapeFromTarkov.exe");
+                string TarkovPath = Path.Combine(Properties.Settings.Default.server_path, "..", "EscapeFromTarkov.exe");
                 bool TarkovExists = File.Exists(TarkovPath);
 
                 // Adding all available profiles to array
@@ -158,21 +158,17 @@ namespace SPTMiniLauncher
                 string akiData = Path.Combine(akiPath, "SPT_Data");
                 if (Directory.Exists(akiData))
                 {
-                    string akiDataServer = Path.Combine(akiData, "Server");
-                    if (Directory.Exists(akiDataServer))
+                    string akiDatabase = Path.Combine(akiData, "database");
+                    if (Directory.Exists(akiDatabase))
                     {
-                        string akiDatabase = Path.Combine(akiDataServer, "database");
-                        if (Directory.Exists(akiDatabase))
+                        string akiServerJson = Path.Combine(akiDatabase, "server.json");
+                        if (File.Exists(akiServerJson))
                         {
-                            string akiServerJson = Path.Combine(akiDatabase, "server.json");
-                            if (File.Exists(akiServerJson))
-                            {
-                                string readJson = File.ReadAllText(akiServerJson);
-                                JObject jsonObject = JObject.Parse(readJson);
-                                string _port = jsonObject["port"].ToString();
-                                bPortChecking.Text = _port;
-                                Properties.Settings.Default.usePort = Convert.ToInt32(_port);
-                            }
+                            string readJson = File.ReadAllText(akiServerJson);
+                            JObject jsonObject = JObject.Parse(readJson);
+                            string _port = jsonObject["port"].ToString();
+                            bPortChecking.Text = _port;
+                            Properties.Settings.Default.usePort = Convert.ToInt32(_port);
                         }
                     }
                 }
@@ -297,6 +293,16 @@ namespace SPTMiniLauncher
                         bEnableServerOutput.Text = "Disabled";
                         bEnableServerOutput.ForeColor = Color.IndianRed;
                         break;
+                }
+
+                // SPT 4.0.13: "Display server output" está desactivado — o servidor precisa de
+                // consola real e não pode ter o stdout redireccionado para a janela embutida.
+                if (bEnableServerOutput.Text.ToLower() == "enabled")
+                {
+                    Properties.Settings.Default.serverOutputting = false;
+                    bEnableServerOutput.Text = "Disabled";
+                    bEnableServerOutput.ForeColor = Color.IndianRed;
+                    Properties.Settings.Default.Save();
                 }
 
                 switch (Properties.Settings.Default.serverErrorMessages)
@@ -485,7 +491,7 @@ namespace SPTMiniLauncher
         public string displayProfileName(string input)
         {
             string result = "";
-            string TarkovPath = Path.Combine(Properties.Settings.Default.server_path, "EscapeFromTarkov.exe");
+            string TarkovPath = Path.Combine(Properties.Settings.Default.server_path, "..", "EscapeFromTarkov.exe");
             bool TarkovExists = File.Exists(TarkovPath);
 
             string userFolder = Path.Combine(Properties.Settings.Default.server_path, "user");
@@ -734,20 +740,24 @@ namespace SPTMiniLauncher
 
         private void bEnableServerOutput_Click(object sender, EventArgs e)
         {
+            // SPT 4.0.13: o servidor exige uma consola real no arranque (chama SetConsoleOutputMode).
+            // Redirecionar o stdout para a janela "Server Output" embutida faz o SPT.Server crashar
+            // com "Unable to get console mode", por isso esta opção foi desactivada — o output do
+            // servidor é sempre mostrado na consola externa quando o server corre visível.
+            MessageBox.Show(
+                "This option is not available in this version.\n\n" +
+                "The SPT server for SPT 4.0.13 requires a real console window on startup and crashes " +
+                "when its output is redirected to the launcher. Server output is instead shown in the " +
+                "external SPT.Server console window.",
+                this.Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
+
             if (bEnableServerOutput.Text.ToLower() == "enabled")
             {
                 bEnableServerOutput.Text = "Disabled";
                 bEnableServerOutput.ForeColor = Color.IndianRed;
                 Properties.Settings.Default.serverOutputting = false;
+                Properties.Settings.Default.Save();
             }
-            else
-            {
-                bEnableServerOutput.Text = "Enabled";
-                bEnableServerOutput.ForeColor = Color.DodgerBlue;
-                Properties.Settings.Default.serverOutputting = true;
-            }
-
-            Properties.Settings.Default.Save();
         }
 
         private void bEnableServerErrors_Click(object sender, EventArgs e)
@@ -1046,36 +1056,32 @@ namespace SPTMiniLauncher
                 Properties.Settings.Default.usePort = Convert.ToInt32(txtPortCheckBar.Text);
                 Properties.Settings.Default.Save();
 
-                string TarkovPath = Path.Combine(Properties.Settings.Default.server_path, "EscapeFromTarkov.exe");
+                string TarkovPath = Path.Combine(Properties.Settings.Default.server_path, "..", "EscapeFromTarkov.exe");
                 bool TarkovExists = File.Exists(TarkovPath);
 
                 string akiPath = Properties.Settings.Default.server_path;
                 string akiData = Path.Combine(akiPath, "SPT_Data");
                 if (Directory.Exists(akiData))
                 {
-                    string akiDataServer = Path.Combine(akiData, "Server");
-                    if (Directory.Exists(akiDataServer))
+                    string akiDatabase = Path.Combine(akiData, "database");
+                    if (Directory.Exists(akiDatabase))
                     {
-                        string akiDatabase = Path.Combine(akiDataServer, "database");
-                        if (Directory.Exists(akiDatabase))
+                        string akiServerJson = Path.Combine(akiDatabase, "server.json");
+                        if (File.Exists(akiServerJson))
                         {
-                            string akiServerJson = Path.Combine(akiDatabase, "server.json");
-                            if (File.Exists(akiServerJson))
+                            string readJson = File.ReadAllText(akiServerJson);
+                            dynamic jsonObject = JsonConvert.DeserializeObject(readJson);
+                            jsonObject["port"] = Convert.ToInt32(txtPortCheckBar.Text);
+                            string output = JsonConvert.SerializeObject(jsonObject, Formatting.Indented);
+                            try
                             {
-                                string readJson = File.ReadAllText(akiServerJson);
-                                dynamic jsonObject = JsonConvert.DeserializeObject(readJson);
-                                jsonObject["port"] = Convert.ToInt32(txtPortCheckBar.Text);
-                                string output = JsonConvert.SerializeObject(jsonObject, Formatting.Indented);
-                                try
-                                {
-                                    File.WriteAllText(akiServerJson, output);
-                                    Properties.Settings.Default.usePort = Convert.ToInt32(txtPortCheckBar.Text);
-                                }
-                                catch (Exception err)
-                                {
-                                    Debug.WriteLine($"ERROR: {err.ToString()}");
-                                    MessageBox.Show($"Oops! It seems like we received an error. If you're uncertain what it\'s about, please message the developer with a screenshot:\n\n{err.ToString()}", this.Text, MessageBoxButtons.OK);
-                                }
+                                File.WriteAllText(akiServerJson, output);
+                                Properties.Settings.Default.usePort = Convert.ToInt32(txtPortCheckBar.Text);
+                            }
+                            catch (Exception err)
+                            {
+                                Debug.WriteLine($"ERROR: {err.ToString()}");
+                                MessageBox.Show($"Oops! It seems like we received an error. If you're uncertain what it\'s about, please message the developer with a screenshot:\n\n{err.ToString()}", this.Text, MessageBoxButtons.OK);
                             }
                         }
                     }
@@ -1096,7 +1102,7 @@ namespace SPTMiniLauncher
 
             if (MessageBox.Show($"Would you like to delete {server}?", $"{this.Text} - Delete an installation", MessageBoxButtons.YesNo) == DialogResult.Yes)
             {
-                string TarkovPath = Path.Combine(Properties.Settings.Default.server_path, "EscapeFromTarkov.exe");
+                string TarkovPath = Path.Combine(Properties.Settings.Default.server_path, "..", "EscapeFromTarkov.exe");
                 bool TarkovExists = File.Exists(TarkovPath);
 
                 Directory.Delete(Properties.Settings.Default.server_path, true);
@@ -1115,102 +1121,106 @@ namespace SPTMiniLauncher
                 string tpaSuccess = "";
                 string gallerySuccess = "";
 
-                CommonOpenFileDialog dialog = new CommonOpenFileDialog();
-                dialog.InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-                dialog.IsFolderPicker = true;
-
-                if (dialog.ShowDialog() == CommonFileDialogResult.Ok)
+                using (var fbd = new FolderBrowserDialog())
                 {
-                    string fullPath = Path.GetFullPath(dialog.FileName);
+                    fbd.RootFolder = Environment.SpecialFolder.MyDocuments;
+                    fbd.Description = "Import existing configuration file";
+                    DialogResult result = fbd.ShowDialog();
 
-                    if (Directory.Exists(fullPath))
+                    if (result == DialogResult.OK && !string.IsNullOrWhiteSpace(fbd.SelectedPath))
                     {
-                        if (File.Exists(Path.Combine(fullPath, "SPT Mini.json")) &&
-                            File.Exists(Path.Combine(fullPath, "Third Party Apps.json")) &&
-                            File.Exists(Path.Combine(fullPath, "Gallery.json")))
+                        string resultFolder = fbd.SelectedPath;
+                        string fullPath = Path.GetFullPath(resultFolder);
+
+                        if (Directory.Exists(fullPath))
                         {
-                            string[] configs = {
+                            if (File.Exists(Path.Combine(fullPath, "SPT Mini.json")) &&
+                                File.Exists(Path.Combine(fullPath, "Third Party Apps.json")) &&
+                                File.Exists(Path.Combine(fullPath, "Gallery.json")))
+                            {
+                                string[] configs = {
                             Path.Combine(fullPath, "SPT Mini.json"),
                             Path.Combine(fullPath, "Third Party Apps.json"),
                             Path.Combine(fullPath, "Gallery.json")
                         };
 
-                            string sptmini_config = configs[0];
-                            string tpa_config = configs[1];
-                            string galleryjson = configs[2];
+                                string sptmini_config = configs[0];
+                                string tpa_config = configs[1];
+                                string galleryjson = configs[2];
 
-                            bool sptminiExists = File.Exists(Path.Combine(currentDir, "SPT Mini.json"));
-                            bool tpaExists = File.Exists(Path.Combine(currentDir, "Third Party Apps.json"));
-                            bool galleryExists = File.Exists(Path.Combine(currentDir, "Gallery.json"));
+                                bool sptminiExists = File.Exists(Path.Combine(currentDir, "SPT Mini.json"));
+                                bool tpaExists = File.Exists(Path.Combine(currentDir, "Third Party Apps.json"));
+                                bool galleryExists = File.Exists(Path.Combine(currentDir, "Gallery.json"));
 
-                            try
-                            {
-                                if (sptminiExists)
+                                try
                                 {
-                                    File.Copy(configs[0], Path.Combine(currentDir, Path.GetFileName(configs[0])), true);
-                                }
-                                else
-                                {
-                                    try
+                                    if (sptminiExists)
                                     {
                                         File.Copy(configs[0], Path.Combine(currentDir, Path.GetFileName(configs[0])), true);
-                                        sptminiSuccess = "Imported successfully";
                                     }
-                                    catch (Exception err)
+                                    else
                                     {
-                                        sptminiSuccess = "Failed to import";
+                                        try
+                                        {
+                                            File.Copy(configs[0], Path.Combine(currentDir, Path.GetFileName(configs[0])), true);
+                                            sptminiSuccess = "Imported successfully";
+                                        }
+                                        catch (Exception err)
+                                        {
+                                            sptminiSuccess = "Failed to import";
+                                        }
                                     }
-                                }
 
-                                if (tpaExists)
-                                {
-                                    File.Copy(configs[1], Path.Combine(currentDir, Path.GetFileName(configs[1])), true);
-                                }
-                                else
-                                {
-                                    try
+                                    if (tpaExists)
                                     {
                                         File.Copy(configs[1], Path.Combine(currentDir, Path.GetFileName(configs[1])), true);
-                                        tpaSuccess = "Imported successfully";
                                     }
-                                    catch (Exception err)
+                                    else
                                     {
-                                        tpaSuccess = "Failed to import";
+                                        try
+                                        {
+                                            File.Copy(configs[1], Path.Combine(currentDir, Path.GetFileName(configs[1])), true);
+                                            tpaSuccess = "Imported successfully";
+                                        }
+                                        catch (Exception err)
+                                        {
+                                            tpaSuccess = "Failed to import";
+                                        }
                                     }
-                                }
 
-                                if (galleryExists)
-                                {
-                                    File.Copy(configs[2], Path.Combine(currentDir, Path.GetFileName(configs[2])), true);
-                                }
-                                else
-                                {
-                                    try
+                                    if (galleryExists)
                                     {
                                         File.Copy(configs[2], Path.Combine(currentDir, Path.GetFileName(configs[2])), true);
-                                        gallerySuccess = "Imported successfully";
                                     }
-                                    catch (Exception err)
+                                    else
                                     {
-                                        gallerySuccess = "Failed to import";
+                                        try
+                                        {
+                                            File.Copy(configs[2], Path.Combine(currentDir, Path.GetFileName(configs[2])), true);
+                                            gallerySuccess = "Imported successfully";
+                                        }
+                                        catch (Exception err)
+                                        {
+                                            gallerySuccess = "Failed to import";
+                                        }
                                     }
                                 }
-                            }
-                            catch (Exception err)
-                            {
-                                Debug.WriteLine($"ERROR: {err.ToString()}");
-                                MessageBox.Show($"Oops! It seems like we received an error. If you're uncertain what it\'s about, please message the developer with a screenshot:\n\n{err.ToString()}", this.Text, MessageBoxButtons.OK);
-                            }
+                                catch (Exception err)
+                                {
+                                    Debug.WriteLine($"ERROR: {err.ToString()}");
+                                    MessageBox.Show($"Oops! It seems like we received an error. If you're uncertain what it\'s about, please message the developer with a screenshot:\n\n{err.ToString()}", this.Text, MessageBoxButtons.OK);
+                                }
 
-                            string content = $"Imported config files:{Environment.NewLine}{Environment.NewLine}" +
-                                 $"{Environment.NewLine}" +
-                                 $"Gallery.json: {gallerySuccess}{Environment.NewLine}" +
-                                 $"SPT Mini.json: {sptminiSuccess}{Environment.NewLine}" +
-                                 $"Third Party Apps.json: {tpaSuccess}{Environment.NewLine}{Environment.NewLine}" +
-                                 $"{this.Text} will restart to apply the new settings.";
+                                string content = $"Imported config files:{Environment.NewLine}{Environment.NewLine}" +
+                                     $"{Environment.NewLine}" +
+                                     $"Gallery.json: {gallerySuccess}{Environment.NewLine}" +
+                                     $"SPT Mini.json: {sptminiSuccess}{Environment.NewLine}" +
+                                     $"Third Party Apps.json: {tpaSuccess}{Environment.NewLine}{Environment.NewLine}" +
+                                     $"{this.Text} will restart to apply the new settings.";
 
-                            mainForm.showError(content);
-                            Application.Restart();
+                                mainForm.showError(content);
+                                Application.Restart();
+                            }
                         }
                     }
                 }
