@@ -1,95 +1,58 @@
-﻿<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TarkovMods — SPT 4.0.13 Collection</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TarkovMods — SPT 4.0.13</title>
 <style>
-  :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9; --muted:#8b949e; --accent:#58a6ff; --green:#3fb950; }
-  * { box-sizing:border-box; }
-  body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; max-width:1100px; margin:0 auto; padding:24px; background:var(--bg); color:var(--text); line-height:1.5; }
-  h1,h2,h3 { color:var(--accent); margin-top:28px; }
-  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
-  .lang-toggle { position:fixed; top:20px; right:20px; background:var(--card); border:1px solid var(--border); border-radius:6px; padding:8px 16px; cursor:pointer; color:var(--text); font-size:14px; }
-  .lang-toggle:hover { background:var(--border); }
-  table { border-collapse:collapse; width:100%; margin:16px 0; font-size:14px; }
-  th,td { border:1px solid var(--border); padding:9px 11px; text-align:left; vertical-align:top; }
-  th { background:var(--card); color:var(--text); position:sticky; top:0; }
-  tr:nth-child(even) { background:#11161d; }
-  code { background:var(--card); padding:2px 6px; border-radius:3px; font-size:12px; }
-  .dl { color:var(--green); font-weight:600; white-space:nowrap; }
-  .note { background:var(--card); border-left:4px solid var(--accent); padding:12px 16px; margin:16px 0; border-radius:4px; }
-  .warn { border-left-color:#d29922; }
-  footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--border); color:var(--muted); font-size:13px; }
-  .hidden { display:none; }
-</style>
-</head>
-<body>
-<button class="lang-toggle" onclick="toggleLang()" id="langBtn">🇵🇹 PT</button>
-
-<div id="en">
-  <h1>TarkovMods — SPT 4.0.13 Collection</h1>
-  <p>Curated SPT/EFT mods with fixes, ports and quality-of-life improvements. Every mod is built and tested for <strong>SPT 4.0.13</strong>.</p>
-  <div class="note">📥 Each download is a standalone ZIP. Extract it into your <strong>SPT root folder</strong> (where <code>SPT.Server.exe</code> lives).</div>
-  <h2>📋 All mods (13)</h2>
-  <table>
-    <tr><th>Mod</th><th>Version</th><th>SPT</th><th>Original author</th><th>Description</th><th>Category</th><th>Download</th></tr>
-      <tr data-cat="Informação"><td><strong>AmmoClarity</strong></td><td><code>1.0.1-FixLang</code></td><td>4.0.13</td><td><a href="https://github.com/Jehree/AmmoClarity" target="_blank" rel="noopener">Jehree</a></td><td>Shortens ammo names + adds caliber info</td><td>📊 Informação</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.0.1-SPT.4.0.13-FixLang-AmmoClarity/AmmoClarity-SPT4.0.13-LangFix.zip">⬇ Download</a></td></tr>
-      <tr data-cat="Informação"><td><strong>AmmoStats</strong></td><td><code>1.3.2-FixLang</code></td><td>4.0.13</td><td><a href="https://github.com/Mattdokn/AmmoStats" target="_blank" rel="noopener">Mattdokn</a></td><td>Shows pen/damage stats in ammo names</td><td>📊 Informação</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.3.2-SPT.4.0.13-FixLang-AmmoStats/AmmoStats-1.3.1.zip">⬇ Download</a></td></tr>
-      <tr data-cat="QoL"><td><strong>HideoutCat</strong></td><td><code>1.1.2</code></td><td>4.0.13</td><td><a href="https://github.com/bmpq/spt-hideoutcat" target="_blank" rel="noopener">bmpq</a></td><td>Cat companion for your hideout</td><td>🐱 QoL</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.1.2-SPT.4.0.13-HideoutCat/HideOutCat.SPT4.0.13-v1.1.2.zip">⬇ Download</a></td></tr>
-      <tr data-cat="Gameplay"><td><strong>DayTimeCultists</strong></td><td><code>1.2.0</code></td><td>4.0.13</td><td><a href="https://github.com/p-kossa/SPT_DayTimeCultists" target="_blank" rel="noopener">p-kossa</a></td><td>Cultists only spawn at night</td><td>🌙 Gameplay</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.2.0-SPT.4.0.13-DayTimeCultists/DayTimeCultists-v1.2.0.zip">⬇ Download</a></td></tr>
-      <tr data-cat="Correções"><td><strong>KmyTarkovApi</strong></td><td><code>1.5.0-FixLang</code></td><td>4.0.13</td><td><a href="https://github.com/kmyuhkyuk/KmyTarkovApi" target="_blank" rel="noopener">kmyuhkyuk</a></td><td>Tarkov API freeze fix (multi-lang)</td><td>🔧 Correções</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.5.0-SPT4.0.13-FixLang/KmyTarkovApi-SPT4.0.13-FixLang.zip">⬇ Download</a></td></tr>
-      <tr data-cat="Ferramentas"><td><strong>SPTMiniLauncher</strong></td><td><code>3.9</code></td><td>4.0.13</td><td><a href="https://github.com/minihazel/SPTMiniLauncher" target="_blank" rel="noopener">Devraccoon</a></td><td>Mini launcher for SPT</td><td>🚀 Ferramentas</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v3.9-SPT-4.0.13/SPTMiniLauncher-SPT4.0.13.zip">⬇ Download</a></td></tr>
-      <tr data-cat="Inventário"><td><strong>CNN-Containers</strong></td><td><code>v4.4.0</code></td><td>4.0.13</td><td><a href="https://forge.sp-tarkov.com/user/16896/cannuccia" target="_blank" rel="noopener">Cannuccia</a></td><td>Tiered storage containers + barter feature</td><td>📦 Inventário</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v4.4.0-SPT.4.0.13-CNN-Containers/CNN-Containers-v4.4.0.zip">⬇ Download</a></td></tr>
-      <tr data-cat="Inventário"><td><strong>ConfigurableInventories</strong></td><td><code>1.6.1</code></td><td>4.0.13</td><td><a href="https://forge.sp-tarkov.com/user/28568/harmer" target="_blank" rel="noopener">Harmer</a></td><td>Configure sizes & filters of inventories</td><td>📦 Inventário</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.6.1-SPT.4.0.13-ConfigurableInventories/ConfigurableInventories-1.6.1-SPT.4.0.13.zip">⬇ Download</a></td></tr>
-      <tr data-cat="Visual"><td><strong>GrenadeIndicator</strong></td><td><code>1.0.0</code></td><td>4.0.13</td><td><a href="https://github.com/Solarint" target="_blank" rel="noopener">Solarint</a></td><td>Visual indicator for thrown grenades</td><td>🎯 Visual</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.0.0-SPT.4.0.13-GrenadeIndicator/GrenadeIndicator-SPT.4.0.13.zip">⬇ Download</a></td></tr>
-      <tr data-cat="Visual"><td><strong>SamSWAT.FOV</strong></td><td><code>1.0.6</code></td><td>4.0.13</td><td><a href="https://github.com/SamSWAT" target="_blank" rel="noopener">SamSWAT</a></td><td>Custom FOV clamp + camera position adjustment</td><td>🎯 Visual</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.0.6-SPT.4.0.13-SamSWAT.FOV/SamSWAT.FOV-v1.0.6-SPT.4.0.13.zip">⬇ Download</a></td></tr>
-      <tr data-cat="Performance"><td><strong>SPTVRAMCleaner</strong></td><td><code>1.1.0</code></td><td>4.0.13</td><td><a href="https://github.com/Matsix/SPTVRAMCleaner" target="_blank" rel="noopener">Matsix</a></td><td>VRAM/RAM cleaner — auto, periodic & manual</td><td>🧹 Performance</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.1.0-SPT.4.0.13-SPTVRAMCleaner/SPTVRAMCleaner-v1.1.0-SPT.4.0.13.zip">⬇ Download</a></td></tr>
-      <tr data-cat="Performance"><td><strong>SPT-RamCleanerInterval</strong></td><td><code>1.0.0</code></td><td>4.0.13</td><td><a href="https://github.com/CactusPie" target="_blank" rel="noopener">CactusPie</a></td><td>Customizable RAM cleaner interval (30-900s)</td><td>🧹 Performance</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/SPT-RamCleanerInterval-v1.0.0-SPT.4.0.13/SPT-RamCleanerInterval-v1.0.0-SPT.4.0.13.zip">⬇ Download</a></td></tr>
-      <tr data-cat="Traders"><td><strong>WTT-CornerStore</strong></td><td><code>1.1.0</code></td><td>4.0.13</td><td><a href="https://github.com/RockaHorse" target="_blank" rel="noopener">RockaHorse</a></td><td>Le Cheff food & drink trader + 50+ items</td><td>🍔 Traders</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.1.0-SPT.4.0.13-WTT-CornerStore/WTT-CornerStore-v1.1.0-SPT.4.0.13.zip">⬇ Download</a></td></tr>
-  </table>
-  <h2>⚠️ Known issues</h2>
-  <h2>🛠️ Build from source</h2>
-  <pre><code>cd &lt;ModName&gt;
-dotnet build -c Release</code></pre>
-  <p>References resolve against <code>K:\Jogos\SPT-4.0.13</code> by default. Change <code>TarkovDir</code> in the .csproj if your install is elsewhere.</p>
-</div>
-
-<div id="pt" class="hidden">
-  <h1>TarkovMods — Coleção SPT 4.0.13</h1>
-  <p>Mods SPT/EFT com correções, ports e melhorias. Todos compilados e testados para <strong>SPT 4.0.13</strong>.</p>
-  <div class="note">📥 Cada download é um ZIP independente. Extrai para a <strong>pasta raiz do SPT</strong> (onde está o <code>SPT.Server.exe</code>).</div>
-  <h2>📋 Todos os mods (13)</h2>
-  <table>
-    <tr><th>Mod</th><th>Versão</th><th>SPT</th><th>Autor original</th><th>Descrição</th><th>Categoria</th><th>Download</th></tr>
-      <tr data-cat="Informação"><td><strong>AmmoClarity</strong></td><td><code>1.0.1-FixLang</code></td><td>4.0.13</td><td><a href="https://github.com/Jehree/AmmoClarity" target="_blank" rel="noopener">Jehree</a></td><td>Encurta nomes de munição e adiciona calibre</td><td>📊 Informação</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.0.1-SPT.4.0.13-FixLang-AmmoClarity/AmmoClarity-SPT4.0.13-LangFix.zip">⬇ Download</a></td></tr>
-      <tr data-cat="Informação"><td><strong>AmmoStats</strong></td><td><code>1.3.2-FixLang</code></td><td>4.0.13</td><td><a href="https://github.com/Mattdokn/AmmoStats" target="_blank" rel="noopener">Mattdokn</a></td><td>Mostra penetração/dano no nome da munição</td><td>📊 Informação</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.3.2-SPT.4.0.13-FixLang-AmmoStats/AmmoStats-1.3.1.zip">⬇ Download</a></td></tr>
-      <tr data-cat="QoL"><td><strong>HideoutCat</strong></td><td><code>1.1.2</code></td><td>4.0.13</td><td><a href="https://github.com/bmpq/spt-hideoutcat" target="_blank" rel="noopener">bmpq</a></td><td>Gato companheiro no esconderijo</td><td>🐱 QoL</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.1.2-SPT.4.0.13-HideoutCat/HideOutCat.SPT4.0.13-v1.1.2.zip">⬇ Download</a></td></tr>
-      <tr data-cat="Gameplay"><td><strong>DayTimeCultists</strong></td><td><code>1.2.0</code></td><td>4.0.13</td><td><a href="https://github.com/p-kossa/SPT_DayTimeCultists" target="_blank" rel="noopener">p-kossa</a></td><td>Cultistas apenas à noite</td><td>🌙 Gameplay</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.2.0-SPT.4.0.13-DayTimeCultists/DayTimeCultists-v1.2.0.zip">⬇ Download</a></td></tr>
-      <tr data-cat="Correções"><td><strong>KmyTarkovApi</strong></td><td><code>1.5.0-FixLang</code></td><td>4.0.13</td><td><a href="https://github.com/kmyuhkyuk/KmyTarkovApi" target="_blank" rel="noopener">kmyuhkyuk</a></td><td>Correção de lag da API em todos os idiomas</td><td>🔧 Correções</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.5.0-SPT4.0.13-FixLang/KmyTarkovApi-SPT4.0.13-FixLang.zip">⬇ Download</a></td></tr>
-      <tr data-cat="Ferramentas"><td><strong>SPTMiniLauncher</strong></td><td><code>3.9</code></td><td>4.0.13</td><td><a href="https://github.com/minihazel/SPTMiniLauncher" target="_blank" rel="noopener">Devraccoon</a></td><td>Mini launcher para SPT</td><td>🚀 Ferramentas</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v3.9-SPT-4.0.13/SPTMiniLauncher-SPT4.0.13.zip">⬇ Download</a></td></tr>
-      <tr data-cat="Inventário"><td><strong>CNN-Containers</strong></td><td><code>v4.4.0</code></td><td>4.0.13</td><td><a href="https://forge.sp-tarkov.com/user/16896/cannuccia" target="_blank" rel="noopener">Cannuccia</a></td><td>Contentores de armazenamento com troca configurável</td><td>📦 Inventário</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v4.4.0-SPT.4.0.13-CNN-Containers/CNN-Containers-v4.4.0.zip">⬇ Download</a></td></tr>
-      <tr data-cat="Inventário"><td><strong>ConfigurableInventories</strong></td><td><code>1.6.1</code></td><td>4.0.13</td><td><a href="https://forge.sp-tarkov.com/user/28568/harmer" target="_blank" rel="noopener">Harmer</a></td><td>Configura tamanhos e filtros de inventários</td><td>📦 Inventário</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.6.1-SPT.4.0.13-ConfigurableInventories/ConfigurableInventories-1.6.1-SPT.4.0.13.zip">⬇ Download</a></td></tr>
-      <tr data-cat="Visual"><td><strong>GrenadeIndicator</strong></td><td><code>1.0.0</code></td><td>4.0.13</td><td><a href="https://github.com/Solarint" target="_blank" rel="noopener">Solarint</a></td><td>Indicador visual de granadas</td><td>🎯 Visual</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.0.0-SPT.4.0.13-GrenadeIndicator/GrenadeIndicator-SPT.4.0.13.zip">⬇ Download</a></td></tr>
-      <tr data-cat="Visual"><td><strong>SamSWAT.FOV</strong></td><td><code>1.0.6</code></td><td>4.0.13</td><td><a href="https://github.com/SamSWAT" target="_blank" rel="noopener">SamSWAT</a></td><td>FOV personalizado e ajuste de câmara</td><td>🎯 Visual</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.0.6-SPT.4.0.13-SamSWAT.FOV/SamSWAT.FOV-v1.0.6-SPT.4.0.13.zip">⬇ Download</a></td></tr>
-      <tr data-cat="Performance"><td><strong>SPTVRAMCleaner</strong></td><td><code>1.1.0</code></td><td>4.0.13</td><td><a href="https://github.com/Matsix/SPTVRAMCleaner" target="_blank" rel="noopener">Matsix</a></td><td>Limpeza de VRAM/RAM</td><td>🧹 Performance</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.1.0-SPT.4.0.13-SPTVRAMCleaner/SPTVRAMCleaner-v1.1.0-SPT.4.0.13.zip">⬇ Download</a></td></tr>
-      <tr data-cat="Performance"><td><strong>SPT-RamCleanerInterval</strong></td><td><code>1.0.0</code></td><td>4.0.13</td><td><a href="https://github.com/CactusPie" target="_blank" rel="noopener">CactusPie</a></td><td>Intervalo personalizável do limpador de RAM</td><td>🧹 Performance</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/SPT-RamCleanerInterval-v1.0.0-SPT.4.0.13/SPT-RamCleanerInterval-v1.0.0-SPT.4.0.13.zip">⬇ Download</a></td></tr>
-      <tr data-cat="Traders"><td><strong>WTT-CornerStore</strong></td><td><code>1.1.0</code></td><td>4.0.13</td><td><a href="https://github.com/RockaHorse" target="_blank" rel="noopener">RockaHorse</a></td><td>Trader Le Cheff + 50% itens</td><td>🍔 Traders</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.1.0-SPT.4.0.13-WTT-CornerStore/WTT-CornerStore-v1.1.0-SPT.4.0.13.zip">⬇ Download</a></td></tr>
-  </table>
-  <h2>⚠️ Problemas conhecidos</h2>
-  <h2>🛠️ Compilar do source</h2>
-  <pre><code>cd &lt;ModName&gt;
-dotnet build -c Release</code></pre>
-  <p>As referências apontam por omissão para <code>K:\Jogos\SPT-4.0.13</code>. Altera <code>TarkovDir</code> no .csproj se a tua instalação estiver noutro local.</p>
-</div>
-
-<footer>DarkEsteves · MIT license · Créditos na README · Página gerada automaticamente a partir do README</footer>
-<script>
-function toggleLang() {
-  var en=document.getElementById('en'), pt=document.getElementById('pt'), b=document.getElementById('langBtn');
-  if (en.classList.contains('hidden')) { en.classList.remove('hidden'); pt.classList.add('hidden'); b.textContent='🇵🇹 PT'; }
-  else { en.classList.add('hidden'); pt.classList.remove('hidden'); b.textContent='🇬🇧 EN'; }
-}
-</script>
-</body>
-</html>
+:root{--bg:#0d1117;--card:#161b22;--bd:#30363d;--tx:#c9d1d9;--mu:#8b949e;--ac:#58a6ff;--gr:#3fb950}
+*{box-sizing:border-box}body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:900px;margin:0 auto;padding:24px;background:var(--bg);color:var(--tx);line-height:1.6}
+a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}
+.hero{text-align:center;padding:32px 0 24px;border-bottom:1px solid var(--bd);margin-bottom:24px}
+.mark{width:72px;height:72px;margin:0 auto 16px;border-radius:18px;background:linear-gradient(135deg,#f97316,#dc2626);display:flex;align-items:center;justify-content:center;font-size:36px}
+h1{font-size:32px;margin:8px 0;color:#fff}.tagline{color:var(--mu);font-size:15px}
+.badges{margin:16px 0}.badge{display:inline-block;background:#21262d;border:1px solid var(--bd);border-radius:4px;padding:3px 8px;font-size:11px;margin:2px}
+.links{margin-top:14px;font-size:13px}.links a{margin:0 6px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid var(--bd);padding:8px 10px;text-align:left}th{background:var(--card)}tr:nth-child(even){background:#11161d}
+code{background:var(--card);padding:2px 5px;border-radius:3px;font-size:11px}.dl{color:var(--gr);font-weight:600;white-space:nowrap}
+.note{background:var(--card);border-left:4px solid var(--ac);padding:12px 16px;margin:20px 0;border-radius:4px;font-size:13px}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--bd);color:var(--mu);font-size:12px;text-align:center}
+.lang{position:fixed;top:20px;right:20px;background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:8px 14px;cursor:pointer;color:var(--tx);font-size:13px}
+.hidden{display:none}
+</style></head><body>
+<button class="lang" onclick="t()" id="lb">🇵🇹 PT</button>
+<div id="en"><div class="hero"><div class="mark">🎮</div><h1>TarkovMods</h1><div class="tagline">Curated SPT 4.0.13 mods — fixes, ports and quality-of-life improvements</div>
+<div class="badges"><span class="badge">release · 13 mods</span><span class="badge">SPT · 4.0.13</span><span class="badge">platform · Windows</span><span class="badge">license · MIT</span></div>
+<div class="links"><a href="#mods">Downloads</a>·<a href="https://github.com/DarkEsteves/TarkovMods">Source</a>·<a href="https://github.com/DarkEsteves/TarkovMods/releases">Releases</a>·<a href="https://sp-tarkov.com/">SPT</a></div></div>
+<div class="note">📥 Cada download é um ZIP independente. Extrai para a pasta raiz do SPT (onde está <code>SPT.Server.exe</code>).</div>
+<h2 id="mods">📋 All mods</h2><table><tr><th>Mod</th><th>Versão</th><th>Autor</th><th>Descrição</th><th></th></tr>
+<tr><td><strong>🔫 AmmoClarity</strong></td><td><code>1.0.1-FixLang</code></td><td><a href="https://github.com/Jehree/AmmoClarity">Jehree</a></td><td>Shortens ammo names + adds caliber info</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.0.1-SPT.4.0.13-FixLang-AmmoClarity/AmmoClarity-SPT4.0.13-LangFix.zip">⬇ Download</a></td></tr>
+<tr><td><strong>📊 AmmoStats</strong></td><td><code>1.3.2-FixLang</code></td><td><a href="https://github.com/Mattdokn/AmmoStats">Mattdokn</a></td><td>Shows pen/damage stats in ammo names</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.3.2-SPT.4.0.13-FixLang-AmmoStats/AmmoStats-1.3.1.zip">⬇ Download</a></td></tr>
+<tr><td><strong>🐱 HideoutCat</strong></td><td><code>1.1.2</code></td><td><a href="https://github.com/bmpq/spt-hideoutcat">bmpq</a></td><td>Cat companion for your hideout</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.1.2-SPT.4.0.13-HideoutCat/HideOutCat.SPT4.0.13-v1.1.2.zip">⬇ Download</a></td></tr>
+<tr><td><strong>🌙 DayTimeCultists</strong></td><td><code>1.2.0</code></td><td><a href="https://github.com/p-kossa/SPT_DayTimeCultists">p-kossa</a></td><td>Cultists only spawn at night</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.2.0-SPT.4.0.13-DayTimeCultists/DayTimeCultists-v1.2.0.zip">⬇ Download</a></td></tr>
+<tr><td><strong>🔧 KmyTarkovApi</strong></td><td><code>1.5.0-FixLang</code></td><td><a href="https://github.com/kmyuhkyuk/KmyTarkovApi">kmyuhkyuk</a></td><td>Tarkov API freeze fix (multi-lang)</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.5.0-SPT4.0.13-FixLang/KmyTarkovApi-SPT4.0.13-FixLang.zip">⬇ Download</a></td></tr>
+<tr><td><strong>🚀 SPTMiniLauncher</strong></td><td><code>3.9</code></td><td><a href="https://github.com/minihazel/SPTMiniLauncher">Devraccoon</a></td><td>Mini launcher for SPT</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v3.9-SPT-4.0.13/SPTMiniLauncher-SPT4.0.13.zip">⬇ Download</a></td></tr>
+<tr><td><strong>📦 CNN-Containers</strong></td><td><code>v4.4.0</code></td><td><a href="https://forge.sp-tarkov.com/user/16896/cannuccia">Cannuccia</a></td><td>Tiered storage containers + barter feature</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v4.4.0-SPT.4.0.13-CNN-Containers/CNN-Containers-v4.4.0.zip">⬇ Download</a></td></tr>
+<tr><td><strong>🎒 ConfigurableInventories</strong></td><td><code>1.6.1</code></td><td><a href="https://forge.sp-tarkov.com/user/28568/harmer">Harmer</a></td><td>Configure sizes & filters of inventories</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.6.1-SPT.4.0.13-ConfigurableInventories/ConfigurableInventories-1.6.1-SPT.4.0.13.zip">⬇ Download</a></td></tr>
+<tr><td><strong>💣 GrenadeIndicator</strong></td><td><code>1.0.0</code></td><td><a href="https://github.com/Solarint">Solarint</a></td><td>Visual indicator for thrown grenades</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.0.0-SPT.4.0.13-GrenadeIndicator/GrenadeIndicator-SPT.4.0.13.zip">⬇ Download</a></td></tr>
+<tr><td><strong>🎯 SamSWAT.FOV</strong></td><td><code>1.0.6</code></td><td><a href="https://github.com/SamSWAT">SamSWAT</a></td><td>Custom FOV clamp + camera position adjustment</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.0.6-SPT.4.0.13-SamSWAT.FOV/SamSWAT.FOV-v1.0.6-SPT.4.0.13.zip">⬇ Download</a></td></tr>
+<tr><td><strong>🧹 SPTVRAMCleaner</strong></td><td><code>1.1.0</code></td><td><a href="https://github.com/Matsix/SPTVRAMCleaner">Matsix</a></td><td>VRAM/RAM cleaner — auto, periodic & manual</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.1.0-SPT.4.0.13-SPTVRAMCleaner/SPTVRAMCleaner-v1.1.0-SPT.4.0.13.zip">⬇ Download</a></td></tr>
+<tr><td><strong>🧹 SPT-RamCleanerInterval</strong></td><td><code>1.0.0</code></td><td><a href="https://github.com/CactusPie">CactusPie</a></td><td>Customizable RAM cleaner interval (30-900s)</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/SPT-RamCleanerInterval-v1.0.0-SPT.4.0.13/SPT-RamCleanerInterval-v1.0.0-SPT.4.0.13.zip">⬇ Download</a></td></tr>
+<tr><td><strong>🍔 WTT-CornerStore</strong></td><td><code>1.1.0</code></td><td><a href="https://github.com/RockaHorse">RockaHorse</a></td><td>Le Cheff food & drink trader + 50+ items</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.1.0-SPT.4.0.13-WTT-CornerStore/WTT-CornerStore-v1.1.0-SPT.4.0.13.zip">⬇ Download</a></td></tr>
+</table></div>
+<div id="pt" class="hidden"><div class="hero"><div class="mark">🎮</div><h1>TarkovMods</h1><div class="tagline">Mods SPT 4.0.13 — correções, ports e melhorias</div>
+<div class="badges"><span class="badge">release · 13 mods</span><span class="badge">SPT · 4.0.13</span><span class="badge">platform · Windows</span><span class="badge">license · MIT</span></div>
+<div class="links"><a href="#mods">Downloads</a>·<a href="https://github.com/DarkEsteves/TarkovMods">Source</a>·<a href="https://github.com/DarkEsteves/TarkovMods/releases">Releases</a>·<a href="https://sp-tarkov.com/">SPT</a></div></div>
+<div class="note">📥 Cada download é um ZIP independente. Extrai para a pasta raiz do SPT (onde está <code>SPT.Server.exe</code>).</div>
+<h2 id="mods">📋 Todos os mods</h2><table><tr><th>Mod</th><th>Versão</th><th>Autor</th><th>Descrição</th><th></th></tr>
+<tr><td><strong>🔫 AmmoClarity</strong></td><td><code>1.0.1-FixLang</code></td><td><a href="https://github.com/Jehree/AmmoClarity">Jehree</a></td><td>Encurta nomes de munição e adiciona calibre</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.0.1-SPT.4.0.13-FixLang-AmmoClarity/AmmoClarity-SPT4.0.13-LangFix.zip">⬇ Download</a></td></tr>
+<tr><td><strong>📊 AmmoStats</strong></td><td><code>1.3.2-FixLang</code></td><td><a href="https://github.com/Mattdokn/AmmoStats">Mattdokn</a></td><td>Mostra penetração/dano no nome da munição</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.3.2-SPT.4.0.13-FixLang-AmmoStats/AmmoStats-1.3.1.zip">⬇ Download</a></td></tr>
+<tr><td><strong>🐱 HideoutCat</strong></td><td><code>1.1.2</code></td><td><a href="https://github.com/bmpq/spt-hideoutcat">bmpq</a></td><td>Gato companheiro no esconderijo</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.1.2-SPT.4.0.13-HideoutCat/HideOutCat.SPT4.0.13-v1.1.2.zip">⬇ Download</a></td></tr>
+<tr><td><strong>🌙 DayTimeCultists</strong></td><td><code>1.2.0</code></td><td><a href="https://github.com/p-kossa/SPT_DayTimeCultists">p-kossa</a></td><td>Cultistas apenas à noite</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.2.0-SPT.4.0.13-DayTimeCultists/DayTimeCultists-v1.2.0.zip">⬇ Download</a></td></tr>
+<tr><td><strong>🔧 KmyTarkovApi</strong></td><td><code>1.5.0-FixLang</code></td><td><a href="https://github.com/kmyuhkyuk/KmyTarkovApi">kmyuhkyuk</a></td><td>Correção de lag da API em todos os idiomas</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.5.0-SPT4.0.13-FixLang/KmyTarkovApi-SPT4.0.13-FixLang.zip">⬇ Download</a></td></tr>
+<tr><td><strong>🚀 SPTMiniLauncher</strong></td><td><code>3.9</code></td><td><a href="https://github.com/minihazel/SPTMiniLauncher">Devraccoon</a></td><td>Mini launcher para SPT</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v3.9-SPT-4.0.13/SPTMiniLauncher-SPT4.0.13.zip">⬇ Download</a></td></tr>
+<tr><td><strong>📦 CNN-Containers</strong></td><td><code>v4.4.0</code></td><td><a href="https://forge.sp-tarkov.com/user/16896/cannuccia">Cannuccia</a></td><td>Contentores de armazenamento com troca configurável</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v4.4.0-SPT.4.0.13-CNN-Containers/CNN-Containers-v4.4.0.zip">⬇ Download</a></td></tr>
+<tr><td><strong>🎒 ConfigurableInventories</strong></td><td><code>1.6.1</code></td><td><a href="https://forge.sp-tarkov.com/user/28568/harmer">Harmer</a></td><td>Configura tamanhos e filtros de inventários</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.6.1-SPT.4.0.13-ConfigurableInventories/ConfigurableInventories-1.6.1-SPT.4.0.13.zip">⬇ Download</a></td></tr>
+<tr><td><strong>💣 GrenadeIndicator</strong></td><td><code>1.0.0</code></td><td><a href="https://github.com/Solarint">Solarint</a></td><td>Indicador visual de granadas</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.0.0-SPT.4.0.13-GrenadeIndicator/GrenadeIndicator-SPT.4.0.13.zip">⬇ Download</a></td></tr>
+<tr><td><strong>🎯 SamSWAT.FOV</strong></td><td><code>1.0.6</code></td><td><a href="https://github.com/SamSWAT">SamSWAT</a></td><td>FOV personalizado e ajuste de câmara</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.0.6-SPT.4.0.13-SamSWAT.FOV/SamSWAT.FOV-v1.0.6-SPT.4.0.13.zip">⬇ Download</a></td></tr>
+<tr><td><strong>🧹 SPTVRAMCleaner</strong></td><td><code>1.1.0</code></td><td><a href="https://github.com/Matsix/SPTVRAMCleaner">Matsix</a></td><td>Limpeza de VRAM/RAM</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.1.0-SPT.4.0.13-SPTVRAMCleaner/SPTVRAMCleaner-v1.1.0-SPT.4.0.13.zip">⬇ Download</a></td></tr>
+<tr><td><strong>🧹 SPT-RamCleanerInterval</strong></td><td><code>1.0.0</code></td><td><a href="https://github.com/CactusPie">CactusPie</a></td><td>Intervalo do limpador de RAM</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/SPT-RamCleanerInterval-v1.0.0-SPT.4.0.13/SPT-RamCleanerInterval-v1.0.0-SPT.4.0.13.zip">⬇ Download</a></td></tr>
+<tr><td><strong>🍔 WTT-CornerStore</strong></td><td><code>1.1.0</code></td><td><a href="https://github.com/RockaHorse">RockaHorse</a></td><td>Trader Le Cheff + 50+ itens</td><td><a class="dl" href="https://github.com/DarkEsteves/TarkovMods/releases/download/v1.1.0-SPT.4.0.13-WTT-CornerStore/WTT-CornerStore-v1.1.0-SPT.4.0.13.zip">⬇ Download</a></td></tr>
+</table></div>
+<footer>DarkEsteves · MIT · Créditos na README</footer>
+<script>function t(){var e=document.getElementById('en'),p=document.getElementById('pt'),b=document.getElementById('lb');if(e.classList.contains('hidden')){e.classList.remove('hidden');p.classList.add('hidden');b.textContent='🇵🇹 PT'}else{e.classList.add('hidden');p.classList.remove('hidden');b.textContent='🇬🇧 EN'}}</script></body></html>

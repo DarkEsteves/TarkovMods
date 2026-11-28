@@ -1,26 +1,37 @@
-﻿# TarkovMods — SPT/EFT Mods Collection
+﻿<div align="center">
 
-> Curated collection of SPT/EFT mods with fixes, ports and quality-of-life improvements.
+# TarkovMods
+
+**Curated SPT 4.0.13 mods — fixes, ports and quality-of-life improvements**
+
+[![release](https://img.shields.io/badge/release-13%20mods-blue?style=flat-square)](https://github.com/DarkEsteves/TarkovMods/releases)
+[![SPT](https://img.shields.io/badge/SPT-4.0.13-orange?style=flat-square)](https://sp-tarkov.com/)
+[![platform](https://img.shields.io/badge/platform-Windows-lightgrey?style=flat-square)](https://github.com/DarkEsteves/TarkovMods)
+[![license](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
+
+**[Downloads](#-all-mods) · [Instalação](#-instalação) · [Building](#-building-from-source) · [Créditos](#-credits)**
+
+</div>
 
 ---
 
-## 📋 Mods
+## 📋 All mods
 
-| Mod | Version | SPT | Original Author | Description |
-|-----|---------|-----|-----------------|-------------|
-| **AmmoClarity** | 1.0.1-FixLang | 4.0.13 | [Jehree](https://github.com/Jehree/AmmoClarity) | Shortens ammo names + adds caliber info |
-| **AmmoStats** | 1.3.2-FixLang | 4.0.13 | [Mattdokn](https://github.com/Mattdokn/AmmoStats) | Shows pen/damage stats in ammo names |
-| **HideoutCat** | 1.1.2 | 4.0.13 | [bmpq](https://github.com/bmpq/spt-hideoutcat) | Cat companion for your hideout |
-| **DayTimeCultists** | 1.2.0 | 4.0.13 | [p-kossa](https://github.com/p-kossa/SPT_DayTimeCultists) | Cultists only spawn at night |
-| **KmyTarkovApi** | 1.5.0-FixLang | 4.0.13 | [kmyuhkyuk](https://github.com/kmyuhkyuk/KmyTarkovApi) | Tarkov API freeze fix (multi-lang) |
-| **SPTMiniLauncher** | 1.0.0 | 4.0.13 | [Devraccoon](https://github.com/minihazel/SPTMiniLauncher) | Mini launcher for SPT |
-| **CNN-Containers** | v4.4.0 | 4.0.13 | [Cannuccia](https://forge.sp-tarkov.com/user/16896/cannuccia) | Tiered storage containers + barter feature |
-| **ConfigurableInventories** | 1.6.1 | 4.0.13 | [Harmer](https://forge.sp-tarkov.com/user/28568/harmer) | Configure sizes & filters of inventories |
-| **GrenadeIndicator** | 1.0.0 | 4.0.13 | [Solarint](https://github.com/Solarint) | Visual indicator for thrown grenades |
-| **SamSWAT.FOV** | 1.0.6 | 4.0.13 | [SamSWAT](https://github.com/SamSWAT) | Custom FOV clamp + camera position adjustment |
-| **SPTVRAMCleaner** | 1.1.0 | 4.0.13 | [Matsix](https://github.com/Matsix/SPTVRAMCleaner) | VRAM/RAM cleaner — auto, periodic & manual |
-| **SPT-RamCleanerInterval** | 1.0.0 | 4.0.13 | [CactusPie](https://github.com/CactusPie) | Customizable RAM cleaner interval (30-900s) |
-| **WTT-CornerStore** | 1.1.0 | 4.0.13 | [RockaHorse](https://github.com/RockaHorse) | Le Cheff food & drink trader + 50+ items |
+| Mod | Versão | SPT | Autor original | Descrição | Download |
+|-----|--------|-----|----------------|-----------|----------|
+| **🔫 AmmoClarity** | `1.0.1-FixLang` | 4.0.13 | [Jehree](https://github.com/Jehree/AmmoClarity) | Shortens ammo names + adds caliber info | [⬇](https://github.com/DarkEsteves/TarkovMods/releases/download/v1.0.1-SPT.4.0.13-FixLang-AmmoClarity/AmmoClarity-SPT4.0.13-LangFix.zip) |
+| **📊 AmmoStats** | `1.3.2-FixLang` | 4.0.13 | [Mattdokn](https://github.com/Mattdokn/AmmoStats) | Shows pen/damage stats in ammo names | [⬇](https://github.com/DarkEsteves/TarkovMods/releases/download/v1.3.2-SPT.4.0.13-FixLang-AmmoStats/AmmoStats-1.3.1.zip) |
+| **🐱 HideoutCat** | `1.1.2` | 4.0.13 | [bmpq](https://github.com/bmpq/spt-hideoutcat) | Cat companion for your hideout | [⬇](https://github.com/DarkEsteves/TarkovMods/releases/download/v1.1.2-SPT.4.0.13-HideoutCat/HideOutCat.SPT4.0.13-v1.1.2.zip) |
+| **🌙 DayTimeCultists** | `1.2.0` | 4.0.13 | [p-kossa](https://github.com/p-kossa/SPT_DayTimeCultists) | Cultists only spawn at night | [⬇](https://github.com/DarkEsteves/TarkovMods/releases/download/v1.2.0-SPT.4.0.13-DayTimeCultists/DayTimeCultists-v1.2.0.zip) |
+| **🔧 KmyTarkovApi** | `1.5.0-FixLang` | 4.0.13 | [kmyuhkyuk](https://github.com/kmyuhkyuk/KmyTarkovApi) | Tarkov API freeze fix (multi-lang) | [⬇](https://github.com/DarkEsteves/TarkovMods/releases/download/v1.5.0-SPT4.0.13-FixLang/KmyTarkovApi-SPT4.0.13-FixLang.zip) |
+| **🚀 SPTMiniLauncher** | `3.9` | 4.0.13 | [Devraccoon](https://github.com/minihazel/SPTMiniLauncher) | Mini launcher for SPT | [⬇](https://github.com/DarkEsteves/TarkovMods/releases/download/v3.9-SPT-4.0.13/SPTMiniLauncher-SPT4.0.13.zip) |
+| **📦 CNN-Containers** | `v4.4.0` | 4.0.13 | [Cannuccia](https://forge.sp-tarkov.com/user/16896/cannuccia) | Tiered storage containers + barter feature | [⬇](https://github.com/DarkEsteves/TarkovMods/releases/download/v4.4.0-SPT.4.0.13-CNN-Containers/CNN-Containers-v4.4.0.zip) |
+| **🎒 ConfigurableInventories** | `1.6.1` | 4.0.13 | [Harmer](https://forge.sp-tarkov.com/user/28568/harmer) | Configure sizes & filters of inventories | [⬇](https://github.com/DarkEsteves/TarkovMods/releases/download/v1.6.1-SPT.4.0.13-ConfigurableInventories/ConfigurableInventories-1.6.1-SPT.4.0.13.zip) |
+| **💣 GrenadeIndicator** | `1.0.0` | 4.0.13 | [Solarint](https://github.com/Solarint) | Visual indicator for thrown grenades | [⬇](https://github.com/DarkEsteves/TarkovMods/releases/download/v1.0.0-SPT.4.0.13-GrenadeIndicator/GrenadeIndicator-SPT.4.0.13.zip) |
+| **🎯 SamSWAT.FOV** | `1.0.6` | 4.0.13 | [SamSWAT](https://github.com/SamSWAT) | Custom FOV clamp + camera position adjustment | [⬇](https://github.com/DarkEsteves/TarkovMods/releases/download/v1.0.6-SPT.4.0.13-SamSWAT.FOV/SamSWAT.FOV-v1.0.6-SPT.4.0.13.zip) |
+| **🧹 SPTVRAMCleaner** | `1.1.0` | 4.0.13 | [Matsix](https://github.com/Matsix/SPTVRAMCleaner) | VRAM/RAM cleaner — auto, periodic & manual | [⬇](https://github.com/DarkEsteves/TarkovMods/releases/download/v1.1.0-SPT.4.0.13-SPTVRAMCleaner/SPTVRAMCleaner-v1.1.0-SPT.4.0.13.zip) |
+| **🧹 SPT-RamCleanerInterval** | `1.0.0` | 4.0.13 | [CactusPie](https://github.com/CactusPie) | Customizable RAM cleaner interval (30-900s) | [⬇](https://github.com/DarkEsteves/TarkovMods/releases/download/SPT-RamCleanerInterval-v1.0.0-SPT.4.0.13/SPT-RamCleanerInterval-v1.0.0-SPT.4.0.13.zip) |
+| **🍔 WTT-CornerStore** | `1.1.0` | 4.0.13 | [RockaHorse](https://github.com/RockaHorse) | Le Cheff food & drink trader + 50+ items | [⬇](https://github.com/DarkEsteves/TarkovMods/releases/download/v1.1.0-SPT.4.0.13-WTT-CornerStore/WTT-CornerStore-v1.1.0-SPT.4.0.13.zip) |
 
 ---
 
@@ -216,22 +227,25 @@ Adds **Le Cheff**, a culinary trader selling food and drink items. Includes 50+ 
 
 ---
 
-## 📦 Installation
-
-1. Download the release `.zip` for the mod you want
-2. Extract into your `SPT root folder` (where `SPT.Server.exe` is located)
-3. Launch SPT
 
 ---
 
-## 🛠️ Building from Source
+## 📦 Instalação
+
+1. Descarrega o `.zip` do mod pretendido.
+2. Extrai o conteúdo para a **pasta raiz do SPT** (onde está `SPT.Server.exe`).
+3. Arranca o SPT.
+
+---
+
+## 🛠️ Building from source
 
 ```bash
 cd <ModName>
 dotnet build -c Release
 ```
 
-References resolve against `K:\Jogos\SPT-4.0.13` by default. Change `TarkovDir` in the csproj if needed.
+As referências apontam por omissão para `K:\Jogos\SPT-4.0.13`. Altera `TarkovDir` no `.csproj` se a tua instalação estiver noutro local.
 
 ---
 
@@ -239,28 +253,26 @@ References resolve against `K:\Jogos\SPT-4.0.13` by default. Change `TarkovDir` 
 
 - **Jehree** — AmmoClarity original
 - **Mattdokn** — AmmoStats original
-- **bmpq** — HideoutCat original mod
+- **bmpq** — HideoutCat original
 - **bushtail** — HideoutCat SPT 4.1.x version
 - **p-kossa** — DayTimeCultists original
 - **kmyuhkyuk** — KmyTarkovApi original
 - **Devraccoon** — SPTMiniLauncher original
-- **Cannuccia** — CNN-Containers original mod
-- **AMightyTank** — CNN-Containers SPT 3.11.X update
-- **MrVibesRSA** — Secure Mapbook mod
-- **Dsnyder** — Container-Onyx (Re-Upload)
-- **Dildz** — CNN-Containers SPT 4.0.X port
-- **Harmer** — ConfigurableInventories original mod
-- **Solarint** — GrenadeIndicator original mod
-- **SamSWAT** — SamSWAT.FOV original mod
-- **Matsix** — SPTVRAMCleaner original mod
-- **CactusPie** — SPT-RamCleanerInterval original mod
-- **RockaHorse** — WTT-CornerStore original mod
-- **DarkEsteves** — Ports, fixes, and original mods
+- **Cannuccia, AMightyTank, MrVibesRSA, Dsnyder, Dildz** — CNN-Containers
+- **Harmer** — ConfigurableInventories original
+- **Solarint** — GrenadeIndicator original
+- **SamSWAT** — SamSWAT.FOV original
+- **Matsix** — SPTVRAMCleaner original
+- **CactusPie** — SPT-RamCleanerInterval original
+- **RockaHorse** — WTT-CornerStore original
+- **DarkEsteves** — Ports, fixes e mods originais
 
 ---
 
 ## 📜 License
 
-MIT License. See [LICENSE](LICENSE) for details.
+MIT. Ver [LICENSE](LICENSE). Cada mod mantém a licença do autor original na sua pasta.
 
-This repository contains code from multiple authors with different licenses. Each mod folder retains its original license file. Please respect the original authors' licensing terms.
+<div align="center">
+<sub>Feito com ☕ para a comunidade SPT</sub>
+</div>
