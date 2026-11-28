@@ -1,4 +1,4 @@
-# TarkovMods — SPT/EFT Mods Collection
+﻿# TarkovMods — SPT/EFT Mods Collection
 
 > Curated collection of SPT/EFT mods with fixes, ports and quality-of-life improvements.
 
@@ -13,7 +13,7 @@
 | **HideoutCat** | 1.1.2 | 4.0.13 | [bmpq](https://github.com/bmpq/spt-hideoutcat) | Cat companion for your hideout |
 | **DayTimeCultists** | 1.2.0 | 4.0.13 | [p-kossa](https://github.com/p-kossa/SPT_DayTimeCultists) | Cultists only spawn at night |
 | **KmyTarkovApi** | 1.5.0-FixLang | 4.0.13 | [kmyuhkyuk](https://github.com/kmyuhkyuk/KmyTarkovApi) | Tarkov API freeze fix (multi-lang) |
-| **SPTMiniLauncher** | 1.0.0 | 4.0.13 | [Devraccoon](https://github.com/minihazel/SPTMiniLauncher) | Mini launcher for SPT 4.0.13 with profile management, server options, mod management |
+| **SPTMiniLauncher** | 1.0.0 | 4.0.13 | [Devraccoon](https://github.com/minihazel/SPTMiniLauncher) | Mini launcher for SPT |
 | **CNN-Containers** | v4.4.0 | 4.0.13 | [Cannuccia](https://forge.sp-tarkov.com/user/16896/cannuccia) | Tiered storage containers + barter feature |
 | **ConfigurableInventories** | 1.6.1 | 4.0.13 | [Harmer](https://forge.sp-tarkov.com/user/28568/harmer) | Configure sizes & filters of inventories |
 | **GrenadeIndicator** | 1.0.0 | 4.0.13 | [Solarint](https://github.com/Solarint) | Visual indicator for thrown grenades |
@@ -93,7 +93,7 @@ Tarkov API freeze fix for non-English languages.
 
 Mini launcher for SPT 4.0.13.
 
-📥 [Download](https://github.com/DarkEsteves/TarkovMods/releases/download/v1.0.0-SPT.4.0.13-SPTMiniLauncher/SPTMiniLauncher-SPT.4.0.13-v1.0.0.zip)
+📥 [Download](https://github.com/DarkEsteves/TarkovMods/releases/download/v3.9-SPT-4.0.13/SPTMiniLauncher-SPT4.0.13.zip)
 
 ---
 
@@ -210,6 +210,13 @@ Adds **Le Cheff**, a culinary trader selling food and drink items. Includes 50+ 
 
 ---
 
+## ⚠️ Known issues
+
+- **SamSWAT.FOV** — the release ZIP currently contains a nested `SamSWAT.FOV.zip`. Extract twice, or wait for a corrected release.
+- **SPTMiniLauncher** — PT/EN language toggle added in the source build; the `v3.9` release ZIP is the older build without it. Download the latest build from the `SPTMiniLauncher` repository.
+
+---
+
 ## 📦 Installation
 
 1. Download the release `.zip` for the mod you want
@@ -225,7 +232,7 @@ cd <ModName>
 dotnet build -c Release
 ```
 
-References resolve against `J:\Jogos\SPT-4.0.13` by default. Change `TarkovDir` in the csproj if needed.
+References resolve against `K:\Jogos\SPT-4.0.13` by default. Change `TarkovDir` in the csproj if needed.
 
 ---
 
