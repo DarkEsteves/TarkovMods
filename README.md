@@ -212,7 +212,6 @@ Adds **Le Cheff**, a culinary trader selling food and drink items. Includes 50+ 
 
 ## ⚠️ Known issues
 
-- **SamSWAT.FOV** — the release ZIP currently contains a nested `SamSWAT.FOV.zip`. Extract twice, or wait for a corrected release.
 - **SPTMiniLauncher** — PT/EN language toggle added in the source build; the `v3.9` release ZIP is the older build without it. Download the latest build from the `SPTMiniLauncher` repository.
 
 ---
