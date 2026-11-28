@@ -234,7 +234,3 @@ KmyTarkovApi-SPT4.0.13-FixLang/
 
 - **Mod e framework original:** [kmyuhkyuk](https://github.com/kmyuhkyuk/KmyTarkovApi) — *todo o crédito para o autor*
 - **Fix de freeze (PT e outras línguas):** aplicado manualmente nesta build (não pelo autor original)
-
----
-
-🌐 [**Versão PT**](index.html) | [English Version](README.md)

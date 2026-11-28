@@ -53,5 +53,5 @@ public static class BundleLoader
 
     private static readonly Dictionary<string, AssetBundle> LoadedAssetBundles = new();
 
-    private static readonly string AddPathToApplicationDataPath = Path.Combine("BepInEx", "plugins", "tarkin-HideoutCat", "bundles");
+    private static readonly string AddPathToApplicationDataPath = Path.Combine("BepInEx", "plugins", "HideoutCat", "bundles");
 }

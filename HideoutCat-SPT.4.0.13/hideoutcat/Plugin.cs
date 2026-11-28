@@ -20,6 +20,7 @@ using Random = UnityEngine.Random;
 namespace HideoutCat;
 
 [BepInPlugin("com.tarkin.hideoutcat", "Hideout Cat", "1.1.2")]
+
 public class Plugin : BaseUnityPlugin
 {
     internal static ManualLogSource Log;
@@ -76,6 +77,9 @@ public class Plugin : BaseUnityPlugin
         BepInExPlayerEvents.Instance.AreaLevelUpdated += _ => SpawnCat();
 
         PropManager.Init();
+        
+        // Add F12 config menu
+        gameObject.AddComponent<ConfigMenu>();
     }
 
     private void InitConfiguration()
@@ -171,7 +175,7 @@ public class Plugin : BaseUnityPlugin
         {
             var path = Path.Combine(
                 Path.GetDirectoryName(Application.dataPath),
-                "BepInEx", "plugins", "tarkin-HideoutCat", "bundles", "CatNodeGraph.json");
+                "BepInEx", "plugins", "HideoutCat", "bundles", "CatNodeGraph.json");
 
             var settings = new JsonSerializerSettings();
             settings.Converters.Add(new Vector3Converter());

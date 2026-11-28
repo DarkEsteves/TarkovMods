@@ -1,0 +1,7 @@
+<Project>
+  <!-- Build artifacts (bin/obj) live in D:\Projectos\Temp\SamSWAT.FOV\ so the project folder stays clean. -->
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>D:\Projectos\Temp\SamSWAT.FOV\obj\</BaseIntermediateOutputPath>
+    <OutputPath>D:\Projectos\Temp\SamSWAT.FOV\bin\$(Configuration)\</OutputPath>
+  </PropertyGroup>
+</Project>

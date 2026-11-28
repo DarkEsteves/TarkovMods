@@ -1,35 +1,16 @@
 # ConfigurableInventories — SPT 4.0.13
 
-> **Original mod by [Harmer](https://forge.sp-tarkov.com/user/28568/harmer)** | Converted from JS to C# by [DarkEsteves](https://github.com/DarkEsteves)
+Conversão do mod **ConfigurableInventories** (Harmer) de JS (SPT 3.11+) para C# (SPT 4.0.13).
 
-[![SPT 4.0.13](https://img.shields.io/badge/SPT-4.0.13-blue)](https://sp-tarkov.com)
+## O que foi mudado
 
----
+- **Linguagem:** TypeScript/JavaScript → C# completo
+- **APIs:** Removidas dependências de APIs 3.x (VFS, etc.) → APIs nativas 4.0.13 (`DatabaseService`, `ModHelper`, `ISptLogger`)
+- **Lifecycle:** `IOnLoad` com retorno `Task`
+- **.csproj:** Novo projeto SDK-style (`net9.0`) com pacotes NuGet do SPT 4.0.13
+- **Configs:** 7 JSONCs copiados do mod original (inalterados)
 
-## What is this?
-
-A full conversion of **ConfigurableInventories** from JavaScript (SPT 3.11+) to C# (SPT 4.0.13). The original mod used JS APIs that were removed in SPT 4.0 (VFS, etc.). This version rewrites everything in native C# using SPT 4.0.13 APIs.
-
----
-
-## Installation
-
-1. Download the latest release ZIP
-2. Extract into `SPT/user/mods/ConfigurableInventories/`
-3. Restart the server
-
----
-
-## What Changed
-
-| Area | Before (JS) | After (C#) |
-|------|-------------|------------|
-| Language | TypeScript/JavaScript | C# |
-| APIs | VFS, JS runtime | `DatabaseService`, `ModHelper`, `ISptLogger` |
-| Lifecycle | JS module | `IOnLoad` with `Task` return |
-| Project | Legacy .csproj | SDK-style `net9.0` |
-
-### Categories Supported
+## Categorias suportadas
 
 - Backpacks
 - Cases
@@ -38,27 +19,14 @@ A full conversion of **ConfigurableInventories** from JavaScript (SPT 3.11+) to 
 - Rigs
 - Secure Containers
 
-All 7 config JSONCs are preserved from the original mod.
+## Instalar
 
----
+1. Compilar: `dotnet build -c Release`
+2. Copiar `ConfigurableInventories.dll` + pasta `config` para `J:\Jogos\SPT-4.0.13\SPT\user\mods\ConfigurableInventories\`
+3. Reiniciar server SPT
 
 ## Build
 
-```bash
-dotnet build -c Release
 ```
-
-Output: `bin/Release/net9.0/ConfigurableInventories.dll` (16.5 KB)
-
----
-
-## Credits
-
-- **[Harmer](https://forge.sp-tarkov.com/user/28568/harmer)** — original ConfigurableInventories mod
-- **[DarkEsteves](https://github.com/DarkEsteves)** — JS → C# conversion, SPT 4.0.13 port
-
----
-
-## License
-
-This mod is licensed under the MIT License.
+net9.0 | 0 Errors | 6 Warnings (nullable, inofensivos)
+```

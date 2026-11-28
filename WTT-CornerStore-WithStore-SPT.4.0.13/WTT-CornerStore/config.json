@@ -1,0 +1,12 @@
+{
+  "ItemPriceMultiplier": 1.5,
+  "TraderRefreshMin": 3600,
+  "TraderRefreshMax": 10800,
+  "AddTraderToFlea": true,
+  "RandomizeBuyRestriction": true,
+  "RandomizeStockAvailable": true,
+  "OutOfStockChance": 40,
+  "BuyRestrictionMax": 10,
+  "StockAvailable": 10,
+  "IgnoreList": []
+}

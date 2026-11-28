@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>Solarint-GrenadeIndicator</AssemblyName>
+    <RootNamespace>Solarint.GrenadeIndicator</RootNamespace>
+    <Version>1.0.2</Version>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <!-- NAO copia automaticamente para o jogo - o Bruno copia a .dll a mao -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.2" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx"><HintPath>J:\Jogos\SPT-4.0.13\BepInEx\core\BepInEx.dll</HintPath></Reference>
+    <Reference Include="0Harmony"><HintPath>J:\Jogos\SPT-4.0.13\BepInEx\core\0Harmony.dll</HintPath></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>J:\Jogos\SPT-4.0.13\EscapeFromTarkov_Data\Managed\Assembly-CSharp.dll</HintPath></Reference>
+    <Reference Include="Comfort"><HintPath>J:\Jogos\SPT-4.0.13\EscapeFromTarkov_Data\Managed\Comfort.dll</HintPath></Reference>
+    <Reference Include="Unity.Postprocessing.Runtime"><HintPath>J:\Jogos\SPT-4.0.13\EscapeFromTarkov_Data\Managed\Unity.Postprocessing.Runtime.dll</HintPath></Reference>
+    <Reference Include="UnityEngine"><HintPath>J:\Jogos\SPT-4.0.13\EscapeFromTarkov_Data\Managed\UnityEngine.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>J:\Jogos\SPT-4.0.13\EscapeFromTarkov_Data\Managed\UnityEngine.CoreModule.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.IMGUIModule"><HintPath>J:\Jogos\SPT-4.0.13\EscapeFromTarkov_Data\Managed\UnityEngine.IMGUIModule.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.PhysicsModule"><HintPath>J:\Jogos\SPT-4.0.13\EscapeFromTarkov_Data\Managed\UnityEngine.PhysicsModule.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.TextRenderingModule"><HintPath>J:\Jogos\SPT-4.0.13\EscapeFromTarkov_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath></Reference>
+  </ItemGroup>
+
+</Project>

@@ -84,28 +84,26 @@ public class CatGraphTraverser : MonoBehaviour
         var node = currentPath[_currentPathIndex];
         var isFinalNode = _currentPathIndex == currentPath.Count - 1;
 
-        var stillMoving =
-            Vector3.Distance(transform.position, node.position) >= 0.1f ||
-            _animator!.GetBool(JumpingUp) ||
-            _animator.GetBool(JumpingDown);
+        var dist = Vector3.Distance(transform.position, node.position);
+        var isJumping = _animator!.GetBool(JumpingUp) || _animator.GetBool(JumpingDown) || _animator.GetBool(JumpingForward);
 
-        if (stillMoving)
+        // Anti-stuck: only trigger if we're NOT actively jumping and not making progress
+        if (!isJumping && dist >= 0.1f)
         {
-            // Anti-stuck: check if we're making progress toward the destination
-            if (Vector3.Distance(transform.position, _lastPosition) < 0.05f)
+            if (Vector3.Distance(transform.position, _lastPosition) < 0.02f)
             {
                 _stuckTimer += Time.deltaTime;
                 if (_stuckTimer > STUCK_TIMEOUT)
                 {
-                    Plugin.Log!.LogWarning($"Cat stuck for {STUCK_TIMEOUT}s, recalculating path");
+                    Plugin.Log!.LogWarning($"Cat stuck for {STUCK_TIMEOUT}s, skipping node {node.name}");
                     _stuckTimer = 0f;
                     _lastPosition = transform.position;
-                    // Recalculate path instead of giving up
-                    if (currentPath != null && _currentPathIndex < currentPath.Count)
+                    _currentPathIndex++;
+                    if (_currentPathIndex >= currentPath.Count)
                     {
-                        var remainingPath = currentPath.GetRange(_currentPathIndex, currentPath.Count - _currentPathIndex);
-                        currentPath = remainingPath;
-                        _currentPathIndex = 0;
+                        var finalNode = currentPath[^1];
+                        currentPath = null!;
+                        OnDestinationReached!.Invoke(finalNode);
                     }
                     return;
                 }
@@ -113,46 +111,42 @@ public class CatGraphTraverser : MonoBehaviour
             else
             {
                 _stuckTimer = 0f;
+                _lastPosition = transform.position;
             }
-            _lastPosition = transform.position;
-
-            return;
         }
-
-        _stuckTimer = 0f;
-
-        _currentNode = node;
-
-        if (isFinalNode)
+        else if (dist < 0.15f && !isJumping)
         {
-            var angleDelta = Mathf.DeltaAngle(_currentNode.poseRotation, transform.eulerAngles.y);
+            // Reached node (close enough and not jumping)
+            _stuckTimer = 0f;
+            _currentNode = node;
 
-            if (_currentNode.poseParameters.Count > 0 && Mathf.Abs(angleDelta) > 10f)
+            if (isFinalNode)
             {
-                var turnDir = -Mathf.Sign(angleDelta);
-                TickMovement(0f, turnDir);
-                return;
+                var angleDelta = Mathf.DeltaAngle(_currentNode.poseRotation, transform.eulerAngles.y);
+                if (_currentNode.poseParameters.Count > 0 && Mathf.Abs(angleDelta) > 10f)
+                {
+                    var turnDir = -Mathf.Sign(angleDelta);
+                    TickMovement(0f, turnDir);
+                    return;
+                }
+
+                _currentPathIndex++;
+                var finalNode = currentPath[^1];
+                currentPath = null!;
+                Plugin.Log!.LogInfo("Reached final destination!");
+                OnDestinationReached!.Invoke(finalNode);
             }
-
-            _currentPathIndex++;
-            var finalNode = currentPath[^1];
-            currentPath = null!;
-
-            Plugin.Log!.LogInfo("Reached final destination!");
-
-            OnDestinationReached!.Invoke(finalNode);
-        }
-        else
-        {
-            _currentPathIndex++;
-            Plugin.Log!.LogInfo("Set next node to: " + currentPath[_currentPathIndex].name);
-
-            var remaining = new List<Node>();
-            for (var i = _currentPathIndex; i < currentPath.Count; i++)
+            else
             {
-                remaining.Add(currentPath[i]);
+                _currentPathIndex++;
+                Plugin.Log!.LogInfo("Set next node to: " + currentPath[_currentPathIndex].name);
+                var remaining = new List<Node>();
+                for (var i = _currentPathIndex; i < currentPath.Count; i++)
+                {
+                    remaining.Add(currentPath[i]);
+                }
+                OnNodeReached!.Invoke(remaining);
             }
-            OnNodeReached!.Invoke(remaining);
         }
     }
 
