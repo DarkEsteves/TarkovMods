@@ -1,0 +1,272 @@
+{
+    "manifest": [
+        {
+            "key": "AmmoPouch/case.bundle",
+            "dependencyKeys": [
+                "shaders",
+                "cubemaps",
+                "assets/commonassets/physics/physicsmaterials.bundle"
+            ]
+        },
+        {
+            "key": "ArmNormal/case.bundle",
+            "dependencyKeys": [
+                "shaders",
+                "assets/content/characters/character/armband/materials.bundle",
+                "cubemaps",
+                "assets/content/characters/character/armband.bundle",
+                "assets/commonassets/physics/physicsmaterials.bundle"
+            ]
+        },
+        {
+            "key": "ArmRedDragon/case.bundle",
+            "dependencyKeys": [
+                "shaders",
+                "assets/content/characters/character/armband/materials.bundle",
+                "cubemaps",
+                "assets/content/characters/character/armband.bundle",
+                "assets/commonassets/physics/physicsmaterials.bundle"
+            ]
+        },
+        {
+            "key": "ArmRedDragonOld/case.bundle",
+            "dependencyKeys": [
+                "shaders",
+                "assets/content/characters/character/armband/materials.bundle",
+                "cubemaps",
+                "assets/content/characters/character/armband.bundle",
+                "assets/commonassets/physics/physicsmaterials.bundle"
+            ]
+        },
+        {
+            "key": "ArmUnheard/case.bundle",
+            "dependencyKeys": [
+                "shaders",
+                "assets/content/characters/character/armband/materials.bundle",
+                "cubemaps",
+                "assets/content/characters/character/armband.bundle",
+                "assets/commonassets/physics/physicsmaterials.bundle"
+            ]
+        },
+        {
+            "key": "ArmWhite/case.bundle",
+            "dependencyKeys": [
+                "shaders",
+                "assets/content/characters/character/armband/materials.bundle",
+                "cubemaps",
+                "assets/content/characters/character/armband.bundle",
+                "assets/commonassets/physics/physicsmaterials.bundle"
+            ]
+        },
+        {
+            "key": "ArmRed/case.bundle",
+            "dependencyKeys": [
+                "shaders",
+                "assets/content/characters/character/armband/materials.bundle",
+                "cubemaps",
+                "assets/content/characters/character/armband.bundle",
+                "assets/commonassets/physics/physicsmaterials.bundle"
+            ]
+        },
+        {
+            "key": "ArmBlue/case.bundle",
+            "dependencyKeys": [
+                "shaders",
+                "assets/content/characters/character/armband/materials.bundle",
+                "cubemaps",
+                "assets/content/characters/character/armband.bundle",
+                "assets/commonassets/physics/physicsmaterials.bundle"
+            ]
+        },
+        {
+            "key": "ArmGreen/case.bundle",
+            "dependencyKeys": [
+                "shaders",
+                "assets/content/characters/character/armband/materials.bundle",
+                "cubemaps",
+                "assets/content/characters/character/armband.bundle",
+                "assets/commonassets/physics/physicsmaterials.bundle"
+            ]
+        },
+        {
+            "key": "ArmYellow/case.bundle",
+            "dependencyKeys": [
+                "shaders",
+                "assets/content/characters/character/armband/materials.bundle",
+                "cubemaps",
+                "assets/content/characters/character/armband.bundle",
+                "assets/commonassets/physics/physicsmaterials.bundle"
+            ]
+        },
+        {
+            "key": "ArmRivals/case.bundle",
+            "dependencyKeys": [
+                "shaders",
+                "assets/content/characters/character/armband/materials.bundle",
+                "cubemaps",
+                "assets/content/characters/character/armband.bundle",
+                "assets/commonassets/physics/physicsmaterials.bundle"
+            ]
+        },
+        {
+            "key": "ArmEvasion/case.bundle",
+            "dependencyKeys": [
+                "shaders",
+                "assets/content/characters/character/armband/materials.bundle",
+                "cubemaps",
+                "assets/content/characters/character/armband.bundle",
+                "assets/commonassets/physics/physicsmaterials.bundle"
+            ]
+        },
+        {
+            "key": "ArmAlpha/case.bundle",
+            "dependencyKeys": [
+                "shaders",
+                "assets/content/characters/character/armband/materials.bundle",
+                "cubemaps",
+                "assets/content/characters/character/armband.bundle",
+                "assets/commonassets/physics/physicsmaterials.bundle"
+            ]
+        },
+        {
+            "key": "ArmDeadskul/case.bundle",
+            "dependencyKeys": [
+                "shaders",
+                "assets/content/characters/character/armband/materials.bundle",
+                "cubemaps",
+                "assets/content/characters/character/armband.bundle",
+                "assets/commonassets/physics/physicsmaterials.bundle"
+            ]
+        },
+        {
+            "key": "ArmTrainHard/case.bundle",
+            "dependencyKeys": [
+                "shaders",
+                "assets/content/characters/character/armband/materials.bundle",
+                "cubemaps",
+                "assets/content/characters/character/armband.bundle",
+                "assets/commonassets/physics/physicsmaterials.bundle"
+            ]
+        },
+        {
+            "key": "ArmLabs/case.bundle",
+            "dependencyKeys": [
+                "shaders",
+                "assets/content/characters/character/armband/materials.bundle",
+                "cubemaps",
+                "assets/content/characters/character/armband.bundle",
+                "assets/commonassets/physics/physicsmaterials.bundle"
+            ]
+        },
+        {
+            "key": "ArmRFArmy/case.bundle",
+            "dependencyKeys": [
+                "shaders",
+                "assets/content/characters/character/armband/materials.bundle",
+                "cubemaps",
+                "assets/content/characters/character/armband.bundle",
+                "assets/commonassets/physics/physicsmaterials.bundle"
+            ]
+        },
+        {
+            "key": "ArmTerraGroup/case.bundle",
+            "dependencyKeys": [
+                "shaders",
+                "assets/content/characters/character/armband/materials.bundle",
+                "cubemaps",
+                "assets/content/characters/character/armband.bundle",
+                "assets/commonassets/physics/physicsmaterials.bundle"
+            ]
+        },
+        {
+            "key": "ArmUNTAR/case.bundle",
+            "dependencyKeys": [
+                "shaders",
+                "assets/content/characters/character/armband/materials.bundle",
+                "cubemaps",
+                "assets/content/characters/character/armband.bundle",
+                "assets/commonassets/physics/physicsmaterials.bundle"
+            ]
+        },
+        {
+            "key": "ArmUSEC/case.bundle",
+            "dependencyKeys": [
+                "shaders",
+                "assets/content/characters/character/armband/materials.bundle",
+                "cubemaps",
+                "assets/content/characters/character/armband.bundle",
+                "assets/commonassets/physics/physicsmaterials.bundle"
+            ]
+        },
+        {
+            "key": "ArmArena/case.bundle",
+            "dependencyKeys": [
+                "shaders",
+                "assets/content/characters/character/armband/materials.bundle",
+                "cubemaps",
+                "assets/content/characters/character/armband.bundle",
+                "assets/commonassets/physics/physicsmaterials.bundle"
+            ]
+        },
+        {
+            "key": "ArmKhorovod/case.bundle",
+            "dependencyKeys": [
+                "shaders",
+                "assets/content/characters/character/armband/materials.bundle",
+                "cubemaps",
+                "assets/content/characters/character/armband.bundle",
+                "assets/commonassets/physics/physicsmaterials.bundle"
+            ]
+        },
+        {
+            "key": "ArmPrestige1/case.bundle",
+            "dependencyKeys": [
+                "shaders",
+                "assets/content/characters/character/armband/materials.bundle",
+                "cubemaps",
+                "assets/content/characters/character/armband.bundle",
+                "assets/commonassets/physics/physicsmaterials.bundle"
+            ]
+        },
+        {
+            "key": "ArmPrestige2/case.bundle",
+            "dependencyKeys": [
+                "shaders",
+                "assets/content/characters/character/armband/materials.bundle",
+                "cubemaps",
+                "assets/content/characters/character/armband.bundle",
+                "assets/commonassets/physics/physicsmaterials.bundle"
+            ]
+        },
+        {
+            "key": "ArmPrestige3/case.bundle",
+            "dependencyKeys": [
+                "shaders",
+                "assets/content/characters/character/armband/materials.bundle",
+                "cubemaps",
+                "assets/content/characters/character/armband.bundle",
+                "assets/commonassets/physics/physicsmaterials.bundle"
+            ]
+        },
+        {
+            "key": "ArmPrestige4/case.bundle",
+            "dependencyKeys": [
+                "shaders",
+                "assets/content/characters/character/armband/materials.bundle",
+                "cubemaps",
+                "assets/content/characters/character/armband.bundle",
+                "assets/commonassets/physics/physicsmaterials.bundle"
+            ]
+        },
+        {
+            "key": "ArmPrestige5/case.bundle",
+            "dependencyKeys": [
+                "shaders",
+                "assets/content/characters/character/armband/materials.bundle",
+                "cubemaps",
+                "assets/content/characters/character/armband.bundle",
+                "assets/commonassets/physics/physicsmaterials.bundle"
+            ]
+        }
+    ]
+}

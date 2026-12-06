@@ -4,7 +4,7 @@
 
 **Curated SPT 4.0.13 mods — fixes, ports and quality-of-life improvements**
 
-[![release](https://img.shields.io/badge/release-13%20mods-blue?style=flat-square)](https://github.com/DarkEsteves/TarkovMods/releases)
+[![release](https://img.shields.io/badge/release-14%20mods-blue?style=flat-square)](https://github.com/DarkEsteves/TarkovMods/releases)
 [![SPT](https://img.shields.io/badge/SPT-4.0.13-orange?style=flat-square)](https://sp-tarkov.com/)
 [![platform](https://img.shields.io/badge/platform-Windows-lightgrey?style=flat-square)](https://github.com/DarkEsteves/TarkovMods)
 [![license](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
@@ -32,6 +32,7 @@
 | **🧹 SPTVRAMCleaner** | `1.1.0` | 4.0.13 | [Matsix](https://github.com/Matsix/SPTVRAMCleaner) | VRAM/RAM cleaner — auto, periodic & manual | [⬇ Release](https://github.com/DarkEsteves/TarkovMods/releases/download/v1.1.0-SPT.4.0.13-SPTVRAMCleaner/SPTVRAMCleaner-v1.1.0-SPT.4.0.13.zip) | [📄 Source](https://github.com/DarkEsteves/TarkovMods/tree/main/SPTVRAMCleaner-SPT.4.0.13) |
 | **🧹 SPT-RamCleanerInterval** | `1.0.0` | 4.0.13 | [CactusPie](https://github.com/CactusPie) | Customizable RAM cleaner interval (30-900s) | [⬇ Release](https://github.com/DarkEsteves/TarkovMods/releases/download/SPT-RamCleanerInterval-v1.0.0-SPT.4.0.13/SPT-RamCleanerInterval-v1.0.0-SPT.4.0.13.zip) | [📄 Source](https://github.com/DarkEsteves/TarkovMods/tree/main/SPT-RamCleanerInterval-SPT.4.0.13) |
 | **🍔 WTT-CornerStore** | `1.1.0` | 4.0.13 | [RockaHorse](https://github.com/RockaHorse) | Le Cheff food & drink trader + 50+ items | [⬇ Release](https://github.com/DarkEsteves/TarkovMods/releases/download/v1.1.0-SPT.4.0.13-WTT-CornerStore/WTT-CornerStore-v1.1.0-SPT.4.0.13.zip) | [📄 Source](https://github.com/DarkEsteves/TarkovMods/tree/main/WTT-CornerStore-WithStore-SPT.4.0.13) |
+| **🦾 StorageBands** | `1.0.1` | 4.0.13 | GrooveypenguinX / Jehree | Vanilla armbands converted into storage cases | [⬇ Release](https://github.com/DarkEsteves/TarkovMods/releases/download/v1.0.1-SPT.4.0.13-StorageBands/StorageBands-v1.0.1-SPT.4.0.13.zip) | [📄 Source](https://github.com/DarkEsteves/TarkovMods/tree/main/StorageBands-SPT.4.0.13) |
 
 ---
 
@@ -221,6 +222,21 @@ Adds **Le Cheff**, a culinary trader selling food and drink items. Includes 50+ 
 
 ---
 
+## 🦾 StorageBands
+
+Converts the vanilla armbands into separate small storage cases for SPT 4.0.13. The items keep the `ArmBand` slot compatibility and use dedicated bundles for their visuals.
+
+**Features:**
+- 26 vanilla armband variants as separate storage items
+- `AmmoPouch` with a 4×5 grid, sold by Prapor at loyalty level 3 for 100 GP Coins
+- Armbands with three internal sections (`2×2`, `1×2`, `1×2`), sold for 50 GP Coins
+- Configuration through `config/itemconfig*.json`
+- Includes the complete C# source and required asset bundles
+
+📥 [Download](https://github.com/DarkEsteves/TarkovMods/releases/download/v1.0.1-SPT.4.0.13-StorageBands/StorageBands-v1.0.1-SPT.4.0.13.zip) · 📄 [Source](https://github.com/DarkEsteves/TarkovMods/tree/main/StorageBands-SPT.4.0.13)
+
+---
+
 ## ⚠️ Known issues
 
 - **SPTMiniLauncher** — PT/EN language toggle added in the source build; the `v3.9` release ZIP is the older build without it. Download the latest build from the `SPTMiniLauncher` repository.
@@ -265,6 +281,8 @@ As referências apontam por omissão para `K:\Jogos\SPT-4.0.13`. Altera `TarkovD
 - **Matsix** — SPTVRAMCleaner original
 - **CactusPie** — SPT-RamCleanerInterval original
 - **RockaHorse** — WTT-CornerStore original
+- **GrooveypenguinX** — aSmallCases original concept
+- **Jehree** — case framework lineage
 - **DarkEsteves** — Ports, fixes e mods originais
 
 ---

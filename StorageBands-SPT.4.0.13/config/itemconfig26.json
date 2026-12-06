@@ -1,0 +1,60 @@
+{
+    "id": "ArmPrestige4",
+    "item_name": "Armband (Prestige 4)",
+    "item_short_name": "Prestige 4",
+    "item_description": "An armband earned through hard work. Storage compartments included.",
+    "trader": "ragman",
+    "trader_loyalty_level": 1,
+    "currency": "gpcoin",
+    "price": 50,
+    "unlimited_stock": false,
+    "stock_amount": 10,
+    "allow_in_slots": [
+        "ArmBand"
+    ],
+    "ExternalSize": {
+        "width": 1,
+        "height": 1
+    },
+    "InternalSize": {
+        "horizontal_cells": [
+            2,
+            1,
+            1
+        ],
+        "vertical_cells": [
+            2,
+            2,
+            2
+        ]
+    },
+    "included_filter": [
+        ""
+    ],
+    "excluded_filter": [
+        ""
+    ],
+    "cell_to_apply_filters_to": 0,
+    "unique_included_filter": [
+        ""
+    ],
+    "unique_excluded_filter": [
+        ""
+    ],
+    "allow_in_secure_containers": false,
+    "allow_in_backpacks": true,
+    "case_allowed_in": [
+        ""
+    ],
+    "case_disallowed_in": [
+        ""
+    ],
+    "insurancedisabled": true,
+    "availableforinsurance": false,
+    "examinedbydefault": false,
+    "isunremovable": false,
+    "discardingblock": false,
+    "isundiscardable": false,
+    "isungivable": false,
+    "discardlimit": 9999
+}
